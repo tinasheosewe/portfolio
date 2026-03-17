@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ExternalLink, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/projects";
 import { projects } from "@/lib/projects";
+import ProjectCaseStudyContent from "@/components/ProjectCaseStudyContent";
 
 const accentColors: Record<string, string> = {
   apthunt: "#e8960c",
@@ -106,70 +107,7 @@ export default function CaseStudyClient({ project }: { project: Project }) {
 
       {/* ── Body ── */}
       <article style={{ maxWidth: 860, margin: "0 auto", padding: mobile ? "48px 20px 80px" : "80px 40px 120px" }}>
-
-        {/* Overview */}
-        <motion.section initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ marginBottom: 72 }}>
-          <p style={{ fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: accent, marginBottom: 18 }}>Overview</p>
-          <p style={{ fontSize: "1.15rem", lineHeight: 1.9, color: "var(--text-secondary)" }}>{project.overview}</p>
-        </motion.section>
-
-        <div style={{ margin: "0 0 72px", borderTop: "1px solid var(--border)" }} />
-
-        {/* Problem */}
-        <motion.section initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ marginBottom: 72 }}>
-          <p style={{ fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: accent, marginBottom: 18 }}>The Problem</p>
-          <p style={{ fontSize: "1rem", lineHeight: 1.9, color: "var(--text-secondary)" }}>{project.problem}</p>
-        </motion.section>
-
-        <div style={{ margin: "0 0 72px", borderTop: "1px solid var(--border)" }} />
-
-        {/* Features */}
-        <section style={{ marginBottom: 72 }}>
-          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} style={{ fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: accent, marginBottom: 36 }}>
-            What I Built
-          </motion.p>
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {project.features.map((f, i) => (
-              <motion.div key={i}
-                initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.06 }}
-                style={{ padding: mobile ? "20px 18px" : "28px 32px", borderRadius: 14, background: "var(--bg-card)", border: "1px solid var(--border)", borderLeft: `3px solid ${accent}`, position: "relative", overflow: "hidden" }}>
-                <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", background: `linear-gradient(135deg, ${accent}05 0%, transparent 50%)`, pointerEvents: "none" }} />
-                <h3 style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--text-primary)", margin: "0 0 10px" }}>{f.title}</h3>
-                <p style={{ fontSize: "0.875rem", color: "var(--text-secondary)", lineHeight: 1.8, margin: 0 }}>{f.body}</p>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        <div style={{ margin: "0 0 72px", borderTop: "1px solid var(--border)" }} />
-
-        {/* Tech stack */}
-        <section style={{ marginBottom: 72 }}>
-          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} style={{ fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: accent, marginBottom: 32 }}>
-            Tech Stack
-          </motion.p>
-          <div style={{ display: "grid", gridTemplateColumns: mobile ? "1fr" : "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
-            {project.techStack.map((group, i) => (
-              <motion.div key={group.category} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}
-                style={{ padding: "20px", borderRadius: 12, background: "var(--bg-card)", border: "1px solid var(--border)" }}>
-                <p style={{ fontSize: "0.65rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-muted)", margin: "0 0 12px" }}>{group.category}</p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                  {group.items.map(item => (
-                    <span key={item} style={{ fontSize: "0.7rem", padding: "3px 9px", borderRadius: 100, background: "var(--bg)", border: "1px solid var(--border-mid)", color: "var(--text-secondary)" }}>{item}</span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        <div style={{ margin: "0 0 72px", borderTop: "1px solid var(--border)" }} />
-
-        {/* Lessons */}
-        <motion.section initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ marginBottom: 72 }}>
-          <p style={{ fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: accent, marginBottom: 18 }}>Lessons Learned</p>
-          <p style={{ fontSize: "1rem", lineHeight: 1.9, color: "var(--text-secondary)" }}>{project.lessons}</p>
-        </motion.section>
+        <ProjectCaseStudyContent project={project} accent={accent} mobile={mobile} />
 
         {/* Bottom nav */}
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>

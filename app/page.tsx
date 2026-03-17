@@ -5,6 +5,7 @@ import { ArrowUpRight, ArrowLeft, ExternalLink, Linkedin, Github } from "lucide-
 import { projects, secondaryProjects } from "@/lib/projects";
 import type { Project } from "@/lib/projects";
 import MagneticButton from "@/components/MagneticButton";
+import ProjectCaseStudyContent from "@/components/ProjectCaseStudyContent";
 
 // ── Mobile hook ──────────────────────────────────────────────────────────────
 function useIsMobile(breakpoint = 768) {
@@ -333,8 +334,8 @@ const FadeUp = ({ children, delay = 0, style = {} }: { children: React.ReactNode
 );
 
 const SECTION_IDS = ["hero", "projects", "about", "contact"] as const;
-const CASE_STUDY_SECTION_IDS = ["overview", "problem", "features", "techstack", "lessons"] as const;
-const CASE_STUDY_SECTION_LABELS = ["Overview", "Problem", "Built", "Stack", "Lessons"] as const;
+const CASE_STUDY_SECTION_IDS = ["results", "problem", "decisions", "architecture", "outcomes", "proof"] as const;
+const CASE_STUDY_SECTION_LABELS = ["Results", "Problem", "Decisions", "Architecture", "Outcomes", "Proof"] as const;
 const HISTORY_SCROLL_SETTLE_MS = 700;
 
 type SectionId = (typeof SECTION_IDS)[number];
@@ -513,64 +514,7 @@ function CaseStudyOverlay({ project, onClose, onSelectProject, mobile }: { proje
 
       {/* ── Body ── */}
       <article style={{ maxWidth: 860, margin: "0 auto", padding: mobile ? "48px 20px 80px" : "80px 40px 120px" }}>
-        <motion.section data-section="overview" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ marginBottom: 72 }}>
-          <p style={{ fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: accent, marginBottom: 18 }}>Overview</p>
-          <p style={{ fontSize: "1.15rem", lineHeight: 1.9, color: "var(--text-secondary)" }}>{project.overview}</p>
-        </motion.section>
-
-        <div style={{ margin: "0 0 72px", borderTop: "1px solid var(--border)" }} />
-
-        <motion.section data-section="problem" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ marginBottom: 72 }}>
-          <p style={{ fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: accent, marginBottom: 18 }}>The Problem</p>
-          <p style={{ fontSize: "1rem", lineHeight: 1.9, color: "var(--text-secondary)" }}>{project.problem}</p>
-        </motion.section>
-
-        <div style={{ margin: "0 0 72px", borderTop: "1px solid var(--border)" }} />
-
-        <section data-section="features" style={{ marginBottom: 72 }}>
-          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} style={{ fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: accent, marginBottom: 36 }}>
-            What I Built
-          </motion.p>
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {project.features.map((f, i) => (
-              <motion.div key={i}
-                initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.06 }}
-                style={{ padding: mobile ? "20px 18px" : "28px 32px", borderRadius: 14, background: "var(--bg-card)", border: "1px solid var(--border)", borderLeft: `3px solid ${accent}`, position: "relative", overflow: "hidden" }}>
-                <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", background: `linear-gradient(135deg, color-mix(in srgb, ${accent} 2%, transparent) 0%, transparent 50%)`, pointerEvents: "none" }} />
-                <h3 style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--text-primary)", margin: "0 0 10px" }}>{f.title}</h3>
-                <p style={{ fontSize: "0.875rem", color: "var(--text-secondary)", lineHeight: 1.8, margin: 0 }}>{f.body}</p>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        <div style={{ margin: "0 0 72px", borderTop: "1px solid var(--border)" }} />
-
-        <section data-section="techstack" style={{ marginBottom: 72 }}>
-          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} style={{ fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: accent, marginBottom: 32 }}>
-            Tech Stack
-          </motion.p>
-          <div style={{ display: "grid", gridTemplateColumns: mobile ? "1fr" : "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
-            {project.techStack.map((group, i) => (
-              <motion.div key={group.category} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}
-                style={{ padding: "20px", borderRadius: 12, background: "var(--bg-card)", border: "1px solid var(--border)" }}>
-                <p style={{ fontSize: "0.65rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-muted)", margin: "0 0 12px" }}>{group.category}</p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                  {group.items.map(item => (
-                    <span key={item} style={{ fontSize: "0.7rem", padding: "3px 9px", borderRadius: 100, background: "var(--bg)", border: "1px solid var(--border-mid)", color: "var(--text-secondary)" }}>{item}</span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </section>
-
-        <div style={{ margin: "0 0 72px", borderTop: "1px solid var(--border)" }} />
-
-        <motion.section data-section="lessons" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ marginBottom: 72 }}>
-          <p style={{ fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: accent, marginBottom: 18 }}>Lessons Learned</p>
-          <p style={{ fontSize: "1rem", lineHeight: 1.9, color: "var(--text-secondary)" }}>{project.lessons}</p>
-        </motion.section>
+        <ProjectCaseStudyContent project={project} accent={accent} mobile={mobile} />
 
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
           {project.liveUrl && (
@@ -875,7 +819,7 @@ export default function Home() {
               transition={{ delay: 0.78, duration: 0.7 }}
               style={{ fontSize: "clamp(0.95rem, 1.5vw, 1.15rem)", color: "var(--text-secondary)", lineHeight: 1.8, maxWidth: 540, margin: "0 0 36px" }}
             >
-              I design and build AI products, data-intensive platforms, and mobile applications with equal attention to technical quality and product clarity. By day, I work on production systems at Goldman Sachs. Independently, I take products from concept to launch.
+              I build production-grade AI systems, data products, and mobile experiences that hold up beyond the prototype stage. By day, I work on production systems at Goldman Sachs. Independently, I take products from messy idea to shipped, usable software.
             </motion.p>
 
             <motion.div
@@ -886,11 +830,11 @@ export default function Home() {
             >
               <MagneticButton onClick={() => navigateToSection("projects")} className="glow-btn"
                 style={{ padding: "13px 28px", borderRadius: 100, background: "var(--accent)", color: "var(--btn-face)", fontWeight: 700, fontSize: "0.85rem", letterSpacing: "0.04em", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6, border: "none" }}>
-                View work <ArrowUpRight size={15} />
+                View case studies <ArrowUpRight size={15} />
               </MagneticButton>
               <MagneticButton onClick={() => navigateToSection("contact")}
                 style={{ padding: "13px 24px", borderRadius: 100, border: "1px solid var(--border-mid)", color: "var(--text-secondary)", fontSize: "0.85rem", textDecoration: "none", background: "none" }}>
-                Get in touch
+                Hire me for AI systems
               </MagneticButton>
               <button
                 onClick={() => (window as unknown as { __openCommandPalette?: () => void }).__openCommandPalette?.()}
@@ -953,7 +897,7 @@ export default function Home() {
               <h2 className="velocity-skew" style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 700, letterSpacing: "-0.02em", margin: 0 }}>Case studies.</h2>
             </div>
             <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", maxWidth: 360, lineHeight: 1.7 }}>
-              A selection of work that reflects how I approach product, architecture, and execution from initial concept through delivery.
+              Work that shows how I diagnose messy problems, make technical tradeoffs, and turn them into systems that are actually usable.
             </p>
           </motion.div>
 
@@ -1063,15 +1007,15 @@ export default function Home() {
               </p>
             </BlurReveal>
             <div style={{ maxWidth: 900 }}>
-              <h2 className="velocity-skew" style={{ fontSize: "clamp(32px, 6vw, 72px)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1, margin: 0, color: "var(--text-primary)" }}>
-                <SplitText text="I don't build features." delay={0} />
+              <h2 className="velocity-skew" style={{ fontSize: mobile ? "clamp(24px, 7.5vw, 38px)" : "clamp(32px, 6vw, 72px)", fontWeight: 700, letterSpacing: mobile ? "-0.02em" : "-0.03em", lineHeight: 1.1, margin: 0, color: "var(--text-primary)", whiteSpace: "nowrap" }}>
+                <SplitText text="I build systems that survive" delay={0} />
               </h2>
-              <h2 className="velocity-skew" style={{ fontSize: "clamp(32px, 6vw, 72px)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1, margin: 0, color: "var(--accent)" }}>
-                <SplitText text="I build systems." delay={0.3} />
+              <h2 className="velocity-skew" style={{ fontSize: mobile ? "clamp(24px, 7.5vw, 38px)" : "clamp(32px, 6vw, 72px)", fontWeight: 700, letterSpacing: mobile ? "-0.02em" : "-0.03em", lineHeight: 1.1, margin: 0, color: "var(--accent)", whiteSpace: "nowrap" }}>
+                <SplitText text="contact with reality." delay={0.3} />
               </h2>
               <BlurReveal delay={0.25}>
                 <p style={{ fontSize: "1.05rem", lineHeight: 1.85, color: "var(--text-secondary)", maxWidth: 600, marginTop: 36 }}>
-                  Good software does more than function well. It creates clarity, improves decision-making, and scales without unnecessary friction. I care about architecture because it shapes how well a product performs over time.
+                  I care about products that still make sense once scale, ambiguity, bad inputs, and real users show up. Architecture matters because it decides whether a product gets stronger under pressure or collapses into patches.
                 </p>
               </BlurReveal>
             </div>
@@ -1082,10 +1026,10 @@ export default function Home() {
         <section style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", background: "var(--bg-card)" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto", padding: mobile ? "40px 20px" : "60px 40px", display: "grid", gridTemplateColumns: mobile ? "repeat(2, 1fr)" : "repeat(4, 1fr)", gap: 0 }}>
             {[
-              { headline: "Production", sub: "Systems built for scale" },
-              { headline: "AI-native", sub: "LLMs, retrieval, agents" },
-              { headline: "Full stack", sub: "Product, backend, frontend" },
-              { headline: "4+ years", sub: "Professional engineering" },
+              { headline: "Production", sub: "Real systems, not portfolio demos" },
+              { headline: "AI-native", sub: "LLMs, retrieval, agents, orchestration" },
+              { headline: "End-to-end", sub: "Product, backend, frontend, mobile" },
+              { headline: "4+ years", sub: "Professional engineering experience" },
             ].map((s, i) => (
               <motion.div key={i}
                 initial={{ opacity: 0, y: 16 }}
@@ -1144,10 +1088,10 @@ export default function Home() {
                   Technical depth.<br />Product instinct.
                 </h2>
                 <p style={{ color: "var(--text-secondary)", lineHeight: 1.85, fontSize: "0.95rem", margin: "0 0 18px" }}>
-                  I&apos;m a software engineer focused on technically demanding products, with the same level of attention given to usability, clarity, and long-term maintainability.
+                  I&apos;m a software engineer focused on technically demanding products where the hard part is not just implementation, but judgment: what to optimize, what to simplify, and what has to hold under real usage.
                 </p>
                 <p style={{ color: "var(--text-secondary)", lineHeight: 1.85, fontSize: "0.95rem", margin: 0 }}>
-                  Professionally, I build production systems in finance and AI. Independently, I develop products from initial idea through launch. The through-line is consistent: rigorous engineering, thoughtful product decisions, and systems that remain clear under complexity.
+                  Professionally, I build production systems in finance and AI. Independently, I take products from initial idea through launch. The through-line is consistent: rigorous engineering, clear product thinking, and systems that remain understandable when complexity increases.
                 </p>
               </motion.div>
             </div>
@@ -1182,8 +1126,8 @@ export default function Home() {
           <div style={{ maxWidth: 640, margin: "0 auto" }}>
             <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ textAlign: "center", marginBottom: 52 }}>
               <p style={{ fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 16 }}>Contact</p>
-              <h2 className="velocity-skew" style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 700, letterSpacing: "-0.025em", margin: "0 0 14px" }}>Let&apos;s talk.</h2>
-              <p style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>If you&apos;re building something ambitious and need an engineer who can contribute across both product and implementation, I&apos;d welcome the conversation.</p>
+              <h2 className="velocity-skew" style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 700, letterSpacing: "-0.025em", margin: "0 0 14px" }}>Building an AI product or data-heavy system?</h2>
+              <p style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>If you need someone who can shape the product, design the architecture, and ship the implementation end to end, this is the right conversation.</p>
             </motion.div>
 
             {sent ? (
@@ -1203,7 +1147,7 @@ export default function Home() {
                     />
                   ))}
                 </div>
-                <textarea required rows={5} placeholder="What are you building, and where do you want help?"
+                <textarea required rows={5} placeholder="What are you building, what is breaking, and where do you need leverage?"
                   value={contactForm.message}
                   onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                   style={{ padding: "14px 18px", borderRadius: 10, background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: "0.875rem", resize: "vertical", outline: "none", fontFamily: "inherit", transition: "border-color .2s" }}
@@ -1239,7 +1183,7 @@ export default function Home() {
               style={{ marginBottom: mobile ? 40 : 56 }}
             >
               <h3 style={{ fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.15, margin: 0 }}>
-                Building something ambitious<br />and need the right partner<span style={{ color: "var(--accent)" }}>?</span>
+                Need someone who can turn<br />a hard product problem into a real system<span style={{ color: "var(--accent)" }}>?</span>
               </h3>
             </motion.div>
 
@@ -1250,7 +1194,7 @@ export default function Home() {
                   TO<span style={{ color: "var(--accent)" }}>.</span>
                 </span>
                 <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: 10, lineHeight: 1.6 }}>
-                  Software engineer building intelligent<br />products from architecture to interface.
+                  Software engineer building systems<br />that hold up from architecture to interface.
                 </p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
