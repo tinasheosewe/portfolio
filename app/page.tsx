@@ -333,6 +333,7 @@ const FadeUp = ({ children, delay = 0, style = {} }: { children: React.ReactNode
 const SECTION_IDS = ["hero", "projects", "about", "contact"] as const;
 const CASE_STUDY_SECTION_IDS = ["overview", "problem", "features", "techstack", "lessons"] as const;
 const CASE_STUDY_SECTION_LABELS = ["Overview", "Problem", "Built", "Stack", "Lessons"] as const;
+const HISTORY_SCROLL_SETTLE_MS = 700;
 
 type SectionId = (typeof SECTION_IDS)[number];
 
@@ -616,6 +617,18 @@ export default function Home() {
   const words = ["Software", "engineer.", "Intelligent", "systems.", "Delivered."];
   const currentSectionRef = useRef<SectionId>("hero");
   const applyingPopStateRef = useRef(false);
+  const historyScrollUnlockRef = useRef<number | null>(null);
+
+  const releaseHistorySyncLock = useCallback((delay = 0) => {
+    if (historyScrollUnlockRef.current !== null) {
+      window.clearTimeout(historyScrollUnlockRef.current);
+    }
+
+    historyScrollUnlockRef.current = window.setTimeout(() => {
+      applyingPopStateRef.current = false;
+      historyScrollUnlockRef.current = null;
+    }, delay);
+  }, []);
 
   const writeHistoryState = useCallback((state: PortfolioHistoryState, mode: "push" | "replace") => {
     if (mode === "push") {
@@ -654,11 +667,9 @@ export default function Home() {
     setSelectedProject(state.projectSlug ? projects.find((entry) => entry.slug === state.projectSlug) ?? null : null);
     requestAnimationFrame(() => {
       scrollToPageSection(state.section, behavior);
-      requestAnimationFrame(() => {
-        applyingPopStateRef.current = false;
-      });
+      releaseHistorySyncLock(behavior === "smooth" ? HISTORY_SCROLL_SETTLE_MS : 0);
     });
-  }, []);
+  }, [releaseHistorySyncLock]);
 
   const syncCurrentSection = useCallback(() => {
     if (applyingPopStateRef.current || selectedProject) return;
@@ -681,7 +692,7 @@ export default function Home() {
 
     if (initialState.section !== initialSection || initialState.projectSlug) {
       applyingPopStateRef.current = true;
-      applyHistoryState(initialState, "auto");
+      applyHistoryState(initialState, "smooth");
     }
   }, [applyHistoryState, writeHistoryState]);
 
@@ -692,7 +703,7 @@ export default function Home() {
         : createPortfolioHistoryState(getActivePageSection(), null);
 
       applyingPopStateRef.current = true;
-      applyHistoryState(state, "auto");
+      applyHistoryState(state, "smooth");
     };
 
     window.addEventListener("popstate", handlePopState);
@@ -712,6 +723,14 @@ export default function Home() {
       window.removeEventListener("resize", handleScrollOrResize);
     };
   }, [selectedProject, syncCurrentSection]);
+
+  useEffect(() => {
+    return () => {
+      if (historyScrollUnlockRef.current !== null) {
+        window.clearTimeout(historyScrollUnlockRef.current);
+      }
+    };
+  }, []);
 
   // Expose project selector globally so the command palette can open overlays
   useEffect(() => {
