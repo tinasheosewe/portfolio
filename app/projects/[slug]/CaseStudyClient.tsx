@@ -1,4 +1,5 @@
 "use client";
+import { useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, ArrowUpRight } from "lucide-react";
@@ -18,20 +19,38 @@ const FadeUp = ({ children, delay = 0, style = {} }: { children: React.ReactNode
   </motion.div>
 );
 
+function useIsMobile(breakpoint = 768) {
+  const query = `(max-width: ${breakpoint}px)`;
+
+  return useSyncExternalStore(
+    (onStoreChange) => {
+      if (typeof window === "undefined") return () => undefined;
+      const mq = window.matchMedia(query);
+      mq.addEventListener("change", onStoreChange);
+      return () => mq.removeEventListener("change", onStoreChange);
+    },
+    () => (typeof window !== "undefined" ? window.matchMedia(query).matches : false),
+    () => false
+  );
+}
+
 export default function CaseStudyClient({ project }: { project: Project }) {
   const accent = accentColors[project.slug] ?? "var(--accent)";
   const others = ["apthunt","persona","concierge","pantrychef"].filter(s => s !== project.slug);
+  const mobile = useIsMobile();
 
   return (
     <main>
       {/* ── Full-bleed hero ── */}
-      <section style={{ position: "relative", minHeight: "70vh", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "0 40px 72px", overflow: "hidden" }}>
+      <section style={{ position: "relative", minHeight: mobile ? "60vh" : "70vh", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: mobile ? "0 20px 48px" : "0 40px 72px", overflow: "hidden" }}>
         {/* Glow */}
         <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 55% 0%, ${accent}18 0%, transparent 60%)`, pointerEvents: "none" }} />
         {/* Huge bg number */}
-        <div style={{ position: "absolute", right: -20, top: "50%", transform: "translateY(-60%)", fontSize: "clamp(160px,25vw,320px)", fontWeight: 900, letterSpacing: "-0.05em", color: `${accent}08`, pointerEvents: "none", userSelect: "none", lineHeight: 1 }}>
-          {String(["apthunt","persona","concierge","pantrychef"].indexOf(project.slug) + 1).padStart(2,"0")}
-        </div>
+        {!mobile && (
+          <div style={{ position: "absolute", right: -20, top: "50%", transform: "translateY(-60%)", fontSize: "clamp(160px,25vw,320px)", fontWeight: 900, letterSpacing: "-0.05em", color: `${accent}08`, pointerEvents: "none", userSelect: "none", lineHeight: 1 }}>
+            {String(["apthunt","persona","concierge","pantrychef"].indexOf(project.slug) + 1).padStart(2,"0")}
+          </div>
+        )}
 
         <div style={{ position: "relative", maxWidth: 1200, width: "100%" }}>
           <FadeUp>
@@ -72,10 +91,10 @@ export default function CaseStudyClient({ project }: { project: Project }) {
 
       {/* ── Stats strip ── */}
       <div style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", background: "var(--bg-card)" }}>
-        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 40px", display: "flex" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: mobile ? "0 20px" : "0 40px", display: "flex", flexWrap: mobile ? "wrap" : "nowrap" }}>
           {project.stats.map((stat, i) => (
             <motion.div key={stat.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 + i * 0.07 }}
-              style={{ flex: 1, padding: "28px 24px", borderLeft: i > 0 ? "1px solid var(--border)" : "none" }}>
+              style={{ flex: mobile ? "1 1 50%" : 1, padding: mobile ? "20px 16px" : "28px 24px", borderLeft: mobile ? (i % 2 === 1 ? "1px solid var(--border)" : "none") : (i > 0 ? "1px solid var(--border)" : "none"), borderTop: mobile && i >= 2 ? "1px solid var(--border)" : "none" }}>
               <div style={{ fontSize: "clamp(1.4rem, 2.5vw, 2.2rem)", fontWeight: 700, color: accent, letterSpacing: "-0.025em", lineHeight: 1 }}>{stat.value}</div>
               <div style={{ fontSize: "0.68rem", letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-muted)", marginTop: 5 }}>{stat.label}</div>
             </motion.div>
@@ -84,7 +103,7 @@ export default function CaseStudyClient({ project }: { project: Project }) {
       </div>
 
       {/* ── Body ── */}
-      <article style={{ maxWidth: 860, margin: "0 auto", padding: "80px 40px 120px" }}>
+      <article style={{ maxWidth: 860, margin: "0 auto", padding: mobile ? "48px 20px 80px" : "80px 40px 120px" }}>
 
         {/* Overview */}
         <motion.section initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ marginBottom: 72 }}>
@@ -111,7 +130,7 @@ export default function CaseStudyClient({ project }: { project: Project }) {
             {project.features.map((f, i) => (
               <motion.div key={i}
                 initial={{ opacity: 0, x: -16 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.06 }}
-                style={{ padding: "28px 32px", borderRadius: 14, background: "var(--bg-card)", border: "1px solid var(--border)", borderLeft: `3px solid ${accent}`, position: "relative", overflow: "hidden" }}>
+                style={{ padding: mobile ? "20px 18px" : "28px 32px", borderRadius: 14, background: "var(--bg-card)", border: "1px solid var(--border)", borderLeft: `3px solid ${accent}`, position: "relative", overflow: "hidden" }}>
                 <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", background: `linear-gradient(135deg, ${accent}05 0%, transparent 50%)`, pointerEvents: "none" }} />
                 <h3 style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--text-primary)", margin: "0 0 10px" }}>{f.title}</h3>
                 <p style={{ fontSize: "0.875rem", color: "var(--text-secondary)", lineHeight: 1.8, margin: 0 }}>{f.body}</p>
@@ -127,7 +146,7 @@ export default function CaseStudyClient({ project }: { project: Project }) {
           <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} style={{ fontSize: "0.7rem", letterSpacing: "0.12em", textTransform: "uppercase", color: accent, marginBottom: 32 }}>
             Tech Stack
           </motion.p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: mobile ? "1fr" : "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
             {project.techStack.map((group, i) => (
               <motion.div key={group.category} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}
                 style={{ padding: "20px", borderRadius: 12, background: "var(--bg-card)", border: "1px solid var(--border)" }}>
@@ -166,10 +185,10 @@ export default function CaseStudyClient({ project }: { project: Project }) {
       </article>
 
       {/* ── Next project ── */}
-      <section style={{ borderTop: "1px solid var(--border)", padding: "80px 40px" }}>
+      <section style={{ borderTop: "1px solid var(--border)", padding: mobile ? "48px 20px" : "80px 40px" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <p style={{ fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--text-muted)", marginBottom: 32 }}>Next project</p>
-          <div style={{ display: "grid", gridTemplateColumns: `repeat(${others.length > 2 ? 3 : others.length}, 1fr)`, gap: 1, background: "var(--border)" }}>
+          <div style={{ display: "grid", gridTemplateColumns: mobile ? "1fr" : `repeat(${others.length > 2 ? 3 : others.length}, 1fr)`, gap: 1, background: "var(--border)" }}>
             {projects.filter(p => p.slug !== project.slug).map((p) => {
               const nextAccent = accentColors[p.slug] ?? "var(--accent)";
               return (

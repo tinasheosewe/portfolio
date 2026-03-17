@@ -61,6 +61,8 @@ html {
   cursor: none;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  width: 100%;
+  max-width: 100%;
 }
 body {
   background: var(--bg);
@@ -68,6 +70,12 @@ body {
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+main {
+  width: 100%;
+  max-width: 100%;
 }
 a, button, [role='button'], [data-cursor], input, textarea, select { cursor: none; }
 
@@ -75,6 +83,7 @@ a, button, [role='button'], [data-cursor], input, textarea, select { cursor: non
 @media (pointer: coarse) {
   html { cursor: auto; }
   a, button, [role='button'], [data-cursor], input, textarea, select { cursor: auto; }
+  .hero-spotlight { display: none; }
 }
 
 /* ── Responsive section padding ─────────────────────────────────────── */
@@ -857,9 +866,10 @@ body { transition: background 0.5s ease, color 0.4s ease; }
 
 /* ── Responsive ── */
 @media (max-width: 640px) {
-  .cmd-palette { border-radius: 0; max-height: 100vh; height: 100vh; width: 100vw; }
+  .cmd-palette { border-radius: 0; max-height: 100vh; height: 100vh; width: 100%; max-width: 100%; }
   .cmd-overlay { padding-top: 0; }
   .cmd-ba-columns { grid-template-columns: 1fr; gap: 12px; }
   .cmd-ba-divider { width: 100%; height: 1px; }
   .cmd-block-metrics { grid-template-columns: 1fr 1fr; }
 }
+

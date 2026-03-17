@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useInView } from "framer-motion";
 import { ArrowUpRight, ArrowLeft, ExternalLink, Linkedin, Github } from "lucide-react";
 import { projects, secondaryProjects } from "@/lib/projects";
@@ -8,15 +8,18 @@ import MagneticButton from "@/components/MagneticButton";
 
 // ── Mobile hook ──────────────────────────────────────────────────────────────
 function useIsMobile(breakpoint = 768) {
-  const [mobile, setMobile] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia(`(max-width: ${breakpoint}px)`);
-    setMobile(mq.matches);
-    const h = (e: MediaQueryListEvent) => setMobile(e.matches);
-    mq.addEventListener("change", h);
-    return () => mq.removeEventListener("change", h);
-  }, [breakpoint]);
-  return mobile;
+  const query = `(max-width: ${breakpoint}px)`;
+
+  return useSyncExternalStore(
+    (onStoreChange) => {
+      if (typeof window === "undefined") return () => undefined;
+      const mq = window.matchMedia(query);
+      mq.addEventListener("change", onStoreChange);
+      return () => mq.removeEventListener("change", onStoreChange);
+    },
+    () => (typeof window !== "undefined" ? window.matchMedia(query).matches : false),
+    () => false
+  );
 }
 
 // ── CountUp display component ────────────────────────────────────────────────
@@ -241,8 +244,8 @@ function ProjectRow({ project, index, onSelect, mobile }: { project: typeof proj
           position: "absolute",
           top: 0,
           bottom: 0,
-          left: -40,
-          right: -40,
+          left: mobile ? 0 : -40,
+          right: mobile ? 0 : -40,
           background: thumbGrad,
           opacity: hovered ? 1 : 0,
           transition: "opacity .4s ease",
@@ -397,9 +400,11 @@ function CaseStudyOverlay({ project, onClose, onSelectProject, mobile }: { proje
       {/* ── Full-bleed hero ── */}
       <section style={{ position: "relative", minHeight: mobile ? "60vh" : "70vh", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: mobile ? "0 20px 48px" : "0 40px 72px", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 55% 0%, color-mix(in srgb, ${accent} 10%, transparent) 0%, transparent 60%)`, pointerEvents: "none" }} />
-        <div style={{ position: "absolute", right: -20, top: "50%", transform: "translateY(-60%)", fontSize: "clamp(160px,25vw,320px)", fontWeight: 900, letterSpacing: "-0.05em", color: `color-mix(in srgb, ${accent} 3%, transparent)`, pointerEvents: "none", userSelect: "none", lineHeight: 1 }}>
-          {String(["apthunt","persona","concierge","pantrychef"].indexOf(project.slug) + 1).padStart(2,"0")}
-        </div>
+        {!mobile && (
+          <div style={{ position: "absolute", right: -20, top: "50%", transform: "translateY(-60%)", fontSize: "clamp(160px,25vw,320px)", fontWeight: 900, letterSpacing: "-0.05em", color: `color-mix(in srgb, ${accent} 3%, transparent)`, pointerEvents: "none", userSelect: "none", lineHeight: 1 }}>
+            {String(["apthunt","persona","concierge","pantrychef"].indexOf(project.slug) + 1).padStart(2,"0")}
+          </div>
+        )}
 
         <div style={{ position: "relative", maxWidth: 1200, width: "100%" }}>
           <FadeUp>
@@ -653,21 +658,25 @@ export default function Home() {
           }}
         >
           {/* ── Animated gradient orbs ── */}
-          <motion.div
-            animate={{ x: [0, 30, -20, 0], y: [0, -40, 20, 0], scale: [1, 1.15, 0.95, 1] }}
-            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-            style={{ position: "fixed", top: "-15%", right: "-10%", width: 700, height: 700, borderRadius: "50%", background: "radial-gradient(circle, var(--orb-primary) 0%, transparent 65%)", pointerEvents: "none", zIndex: 0, filter: "blur(40px)" }}
-          />
-          <motion.div
-            animate={{ x: [0, -25, 15, 0], y: [0, 30, -25, 0], scale: [1, 0.9, 1.1, 1] }}
-            transition={{ duration: 22, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-            style={{ position: "fixed", top: "20%", left: "-12%", width: 500, height: 500, borderRadius: "50%", background: "radial-gradient(circle, var(--orb-secondary) 0%, transparent 65%)", pointerEvents: "none", zIndex: 0, filter: "blur(50px)" }}
-          />
-          <motion.div
-            animate={{ x: [0, 20, -15, 0], y: [0, -20, 30, 0] }}
-            transition={{ duration: 26, repeat: Infinity, ease: "easeInOut", delay: 5 }}
-            style={{ position: "fixed", bottom: "5%", right: "15%", width: 400, height: 400, borderRadius: "50%", background: "radial-gradient(circle, var(--orb-tertiary) 0%, transparent 65%)", pointerEvents: "none", zIndex: 0, filter: "blur(60px)" }}
-          />
+          {!mobile && (
+            <>
+              <motion.div
+                animate={{ x: [0, 30, -20, 0], y: [0, -40, 20, 0], scale: [1, 1.15, 0.95, 1] }}
+                transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+                style={{ position: "fixed", top: "-15%", right: "-10%", width: 700, height: 700, borderRadius: "50%", background: "radial-gradient(circle, var(--orb-primary) 0%, transparent 65%)", pointerEvents: "none", zIndex: 0, filter: "blur(40px)" }}
+              />
+              <motion.div
+                animate={{ x: [0, -25, 15, 0], y: [0, 30, -25, 0], scale: [1, 0.9, 1.1, 1] }}
+                transition={{ duration: 22, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+                style={{ position: "fixed", top: "20%", left: "-12%", width: 500, height: 500, borderRadius: "50%", background: "radial-gradient(circle, var(--orb-secondary) 0%, transparent 65%)", pointerEvents: "none", zIndex: 0, filter: "blur(50px)" }}
+              />
+              <motion.div
+                animate={{ x: [0, 20, -15, 0], y: [0, -20, 30, 0] }}
+                transition={{ duration: 26, repeat: Infinity, ease: "easeInOut", delay: 5 }}
+                style={{ position: "fixed", bottom: "5%", right: "15%", width: 400, height: 400, borderRadius: "50%", background: "radial-gradient(circle, var(--orb-tertiary) 0%, transparent 65%)", pointerEvents: "none", zIndex: 0, filter: "blur(60px)" }}
+              />
+            </>
+          )}
 
           <div style={{ position: "relative", zIndex: 1 }}>
             <h1 className="hero-shimmer" style={{ fontSize: "clamp(48px, 8.5vw, 120px)", fontWeight: 700, lineHeight: 1.0, letterSpacing: "-0.03em", margin: "0 0 32px" }}>
@@ -729,19 +738,21 @@ export default function Home() {
               </button>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.2 }}
-              style={{ position: "absolute", right: 0, bottom: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}
-            >
-              <span style={{ fontSize: "0.62rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--text-muted)", writingMode: "vertical-rl" }}>Scroll</span>
+            {!mobile && (
               <motion.div
-                animate={{ y: [0, 8, 0] }}
-                transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
-                style={{ width: 1, height: 40, background: "linear-gradient(to bottom, var(--border-mid), transparent)" }}
-              />
-            </motion.div>
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.2 }}
+                style={{ position: "absolute", right: 0, bottom: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}
+              >
+                <span style={{ fontSize: "0.62rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--text-muted)", writingMode: "vertical-rl" }}>Scroll</span>
+                <motion.div
+                  animate={{ y: [0, 8, 0] }}
+                  transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
+                  style={{ width: 1, height: 40, background: "linear-gradient(to bottom, var(--border-mid), transparent)" }}
+                />
+              </motion.div>
+            )}
           </div>
         </section>
 
