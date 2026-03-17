@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://tinasheosewe.com"),
   title: "Tinashe Osewe — Software Engineer",
-  description: "Software engineer building AI-powered products, enterprise platforms, and native mobile apps end to end. Goldman Sachs. New York.",
+  description: "Software engineer building AI products, data-intensive platforms, and polished mobile applications from concept to production. Based in New York.",
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml", sizes: "any" }],
     shortcut: [{ url: "/icon.svg", type: "image/svg+xml", sizes: "any" }],
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   creator: "Tinashe Osewe",
   openGraph: {
     title: "Tinashe Osewe — Software Engineer",
-    description: "Software engineer building AI-powered products end to end.",
+    description: "Software engineer building AI products and end-to-end software with strong technical and product foundations.",
     url: "https://tinasheosewe.com",
     siteName: "Tinashe Osewe",
     locale: "en_US",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Tinashe Osewe — Software Engineer",
-    description: "Software engineer building AI-powered products end to end.",
+    description: "Software engineer building AI products and end-to-end software with strong technical and product foundations.",
   },
 };
 

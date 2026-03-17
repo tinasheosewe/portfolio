@@ -27,9 +27,9 @@ export const projects: Project[] = [
   {
     slug: "apthunt",
     title: "AptHunt",
-    tagline: "NYC apartment intelligence. Only the listings worth seeing.",
+    tagline: "Apartment intelligence for a more disciplined search.",
     description:
-      "An apartment intelligence platform that scores NYC rental listings across fifteen quality dimensions — from transit access to flood risk — and surfaces only the results worth seeing.",
+      "AptHunt evaluates New York rental listings across fifteen real-world signals, then surfaces the apartments most worth considering.",
     liveUrl: "https://apthunt-web.onrender.com/",
     status: "live",
     statusLabel: "Live",
@@ -41,33 +41,33 @@ export const projects: Project[] = [
     ],
     heroGradient: "from-amber-500/20 via-transparent to-transparent",
     overview:
-      "New York's rental market rewards time spent scrolling, not good judgment. AptHunt changes that — it pulls in rental data from public sources, scores every listing across fifteen quality dimensions, and shows you only the ones worth seeing. The result is a dramatically smaller, higher-quality set of options so renters can make confident decisions in hours, not weeks.",
+      "Searching for an apartment in New York often rewards persistence more than judgment. AptHunt reframes the process as a decision tool. It brings public rental data into a single system, scores listings across fifteen practical quality signals, and narrows the field to the options most deserving of attention.",
     problem:
-      "Finding a good apartment in New York shouldn't require weeks of searching. Listings go stale fast, prices tell you nothing without context, and every platform is designed to keep you scrolling. AptHunt gives renters an objective way to evaluate any listing — and filters out everything that doesn't meet the bar.",
+      "Most rental platforms are optimized for inventory and ad impressions, not for helping someone make a smart call. Listings go stale, pricing lacks context, and the burden of evaluation falls on the renter. AptHunt flips that model by doing the hard thinking up front and filtering out weak options before the user ever sees them.",
     features: [
       {
         title: "Automated data pipeline",
-        body: "Listing data stays current without manual intervention. The pipeline syncs from public NYC data sources on a schedule, retries on failure with exponential backoff, and skips listings it's already processed — keeping results fresh and accurate at all times.",
+        body: "The data layer keeps itself current. Scheduled syncs pull from public NYC sources, recover cleanly from failures, and avoid reprocessing work that has already been done, so the platform stays fresh without turning maintenance into a full-time job.",
       },
       {
         title: "Multi-dimensional quality scoring",
-        body: "Every listing gets a quality score across fifteen real-world factors: price relative to neighbourhood comparables, subway proximity, crime rates, noise levels, building violations, park access, school quality, and more. The scoring engine is pluggable — adding a new dimension is a single function.",
+        body: "Every listing is judged on the things renters actually care about: price relative to nearby comps, subway access, noise, crime, violations, parks, schools, flood risk, and more. The scoring engine is modular, so new signals can be added without rebuilding the system.",
       },
       {
         title: "Personalised ranking",
-        body: "Different renters care about different things. Users weight five quality categories by importance and results re-rank in real time. The scoring pipeline runs once — personalisation is applied per user on the fly, so the system stays fast regardless of scale.",
+        body: "Different renters prioritize different tradeoffs. Users can weight the categories that matter most to them and see rankings update instantly. The expensive computation happens once, while personalization remains lightweight and fast at the point of use.",
       },
       {
         title: "Intelligent comparables",
-        body: "Surfaces similar listings for easy comparison, plus an 'Also Consider' engine that finds options matching on four quality dimensions but outperforming on a fifth — helping users discover great apartments they'd otherwise never find.",
+        body: "AptHunt makes comparison easier and more strategic. It surfaces true comparables, then recommends nearby alternatives that match strongly on several dimensions while quietly beating the current option on another. That helps users discover better choices, not just similar ones.",
       },
       {
         title: "Neighbourhood quality index",
-        body: "Maps neighbourhood quality at block level across the entire city. Crime density, noise complaints, building violations, park proximity, flood risk, and development trends are aggregated per ~153 m cell — giving users a street-level picture of any location before they visit.",
+        body: "It also scores the city itself. Crime density, complaints, violations, flood risk, park access, and development activity are aggregated at roughly 153-meter resolution, giving renters a street-level feel for a neighborhood before they set foot there.",
       },
       {
         title: "Unified data model",
-        body: "Every data field in the system serves a scoring function — cosmetic data is excluded by design. Listings from any source normalise into one canonical schema, so the intelligence layer is completely source-agnostic and new sources plug in without changes.",
+        body: "The platform only keeps data that earns its place. Listings from different sources are normalized into one canonical model, which keeps the intelligence layer clean, source-agnostic, and easy to extend.",
       },
     ],
     techStack: [
@@ -78,14 +78,14 @@ export const projects: Project[] = [
       { category: "Infrastructure", items: ["Docker", "Render"] },
     ],
     lessons:
-      "The unlock was making fifteen different quality signals directly comparable — crime rates in incidents per year, transit in walking minutes, noise in complaint density. Building a normalisation layer that converts every source into a common scale turned a pile of disparate datasets into a composable scoring engine. Good data architecture beats more data every time.",
+      "The hardest part was not collecting data. It was making wildly different signals feel comparable enough to drive a trustworthy ranking. Once everything could be normalized onto a shared scale, the product clicked. Good data architecture ended up being the real differentiator, not just data volume.",
   },
   {
     slug: "persona",
     title: "Persona",
-    tagline: "Give it someone's documents. It becomes them.",
+    tagline: "A conversational AI persona grounded in memory, structure, and voice.",
     description:
-      "A conversational AI platform that builds a digital persona from someone's documents. Feed it notes, writing, records — anything about a person — and the AI adopts their knowledge, patterns, and voice. It doesn't just retrieve facts; it embodies the person.",
+      "Persona turns someone's documents, writing, and records into a conversational AI that carries their knowledge, patterns, and voice with surprising fidelity.",
     liveUrl: "https://chatbot-ui-rn18.onrender.com/",
     status: "live",
     statusLabel: "Live",
@@ -98,33 +98,33 @@ export const projects: Project[] = [
     ],
     heroGradient: "from-violet-500/20 via-transparent to-transparent",
     overview:
-      "Persona turns a collection of documents about someone into a living, conversational version of that person. Upload their writing, notes, records, communications — anything that captures who they are — and the system extracts people, events, relationships, and patterns into a structured knowledge graph. The AI doesn't just answer questions about the person; it responds as them — their knowledge becomes its memory, their patterns shape its behaviour, their voice comes through in how it speaks.",
+      "Many AI personas lose credibility after a few turns because they rely on prompts rather than durable memory. Persona was built to go further. It turns writing, notes, records, and conversations into structured memory, relationships, and patterns the model can use consistently, producing responses that feel grounded rather than generic.",
     problem:
-      "Building a realistic AI persona requires more than a prompt and a PDF. Off-the-shelf chatbots retrieve facts but don't embody a person — they sound generic regardless of input. Persona bridges that gap: structured knowledge extraction gives the AI genuine understanding of who someone is, and four layers of memory ensure it stays in character across entire conversations.",
+      "There is a big gap between an assistant that can quote facts about someone and one that feels like it understands them. Off-the-shelf chatbots tend to flatten personality into generic prose. Persona closes that gap with structured ingestion, layered memory, and retrieval that is designed to preserve continuity rather than just surface related text.",
     features: [
       {
         title: "Provider-independent AI layer",
-        body: "Works with OpenAI, Anthropic, Google Gemini, and Ollama through a common interface. Switching providers is a one-line change. The retrieval and generation layers can use different models independently — so you can optimise for cost and quality separately.",
+        body: "The AI layer is abstracted behind a shared interface, so OpenAI, Anthropic, Gemini, and Ollama can be swapped without rewiring the product. Retrieval and response generation can also use different models, which makes cost and quality tuning much more flexible.",
       },
       {
         title: "Hybrid memory retrieval",
-        body: "Recalls past conversations using two complementary methods — semantic similarity for meaning-based recall and keyword matching for exact details — then blends the results. The hybrid approach consistently outperforms either method alone.",
+        body: "Past context is retrieved through both semantic similarity and exact-match keyword search, then blended into a stronger result set. In practice, that hybrid approach was far more reliable than relying on either strategy alone.",
       },
       {
         title: "Four-tier contextual memory",
-        body: "Four recall layers, from fastest to deepest: recent conversation buffer, keyword search over past exchanges, semantic similarity across full session history, and graph-based retrieval from ingested documents. Together they give the AI far stronger memory than the typical sliding-window approach.",
+        body: "Memory operates in four layers: the recent exchange buffer, keyword recall over prior chats, semantic search across broader history, and graph-based retrieval from ingested source material. Together they create much better continuity than a simple sliding-window chat setup.",
       },
       {
         title: "Structured knowledge ingestion",
-        body: "Upload documents about a person — writing, records, notes, anything — and the system extracts people, events, concepts, and relationships into a knowledge graph. These become the persona's memories: they shape how it responds, what it references, and how it speaks. Processing is concurrent and idempotent, so adding more material over time is seamless.",
+        body: "Documents are turned into more than chunks. The system extracts people, events, concepts, and relationships into a knowledge graph that becomes the persona's long-term memory. Processing is concurrent and idempotent, which makes it easy to keep enriching the profile over time.",
       },
       {
         title: "Self-correcting retrieval",
-        body: "Before generating an answer, a separate reasoning layer evaluates whether the retrieved context is actually sufficient. If it’s not, the system retrieves again with a refined query — reducing the chance of a confident but wrong response.",
+        body: "Before the model answers, a separate reasoning step checks whether the retrieved context is actually good enough. If not, the system queries again with a refined search, which cuts down on polished but wrong responses.",
       },
       {
         title: "Real-time streaming interface",
-        body: "Responses stream token-by-token via server-sent events for a responsive, natural feel. Includes a full document management dashboard — upload, delete with automatic index rebuild, and browse with metadata.",
+        body: "Responses stream in real time over server-sent events, which makes the interaction feel alive instead of delayed. The platform also includes document management tools for uploading, deleting, re-indexing, and browsing source material with metadata.",
       },
     ],
     techStack: [
@@ -135,14 +135,14 @@ export const projects: Project[] = [
       { category: "Infrastructure", items: ["Docker", "Render", "Multi-stage build"] },
     ],
     lessons:
-      "Retrieving less context often produces better answers. Early versions stuffed every relevant memory into the prompt and the model started hedging. The real failure mode turned out to be false retrieval — surfacing context that looks relevant but steers the answer wrong. Separating retrieval evaluation from generation evaluation was the only way to diagnose where quality was actually breaking down.",
+      "The key lesson was that more context does not automatically mean better answers. Early versions overfed the model and it became vague. The real quality issue was often bad retrieval, not weak generation. Separating those two problems made the system noticeably smarter.",
   },
   {
     slug: "concierge",
     title: "Concierge",
-    tagline: "Tell it what you want. It finds the table.",
+    tagline: "A restaurant booking agent that understands intent, not just filters.",
     description:
-      "An AI dining assistant that turns a natural-language request — 'dinner for two in the West Village, not too late' — into a reservation plan. Describe what you want and the agent handles the rest.",
+      "Concierge turns a nuanced dining request into a reservation strategy, using an AI agent that interprets preferences, handles constraints, and executes the search process.",
     liveUrl: "https://resy-polling-api.onrender.com/",
     status: "live",
     statusLabel: "Live",
@@ -155,29 +155,29 @@ export const projects: Project[] = [
     ],
     heroGradient: "from-amber-500/20 via-transparent to-transparent",
     overview:
-      "Concierge removes the effort from finding a table. Instead of searching, filtering, and refreshing, you describe what you want in plain English — 'dinner for two, Friday or Saturday, somewhere in the West Village' — and an AI agent interprets your constraints, evaluates options, and works to secure a reservation.",
+      "Reservation platforms are good at inventory management, but weak at interpreting intent. Concierge closes that gap. A user describes what they want in natural language, and the agent translates that into structured constraints, evaluates options, and works through the search process on their behalf.",
     problem:
-      "Getting a table at a popular restaurant is tedious. Availability changes constantly, personal preferences are hard to express in filters, and the process rewards manual effort over clear intent. Concierge replaces all of that with an agent that understands what you actually want and acts on it.",
+      "Getting a table at a good restaurant is still strangely manual. Availability shifts fast, preferences are nuanced, and filters are a poor interface for real-world intent. Concierge replaces that friction with an agent that can understand ambiguity, ask follow-up questions, and act on what the user actually means.",
     features: [
       {
         title: "Conversational AI agent",
-        body: "Understands follow-ups, remembers what you’ve said, and asks clarifying questions when a request is ambiguous — the same way a human concierge would. Powered by GPT-4.1-mini with full conversation history across exchanges.",
+        body: "The agent keeps conversational context, handles follow-ups naturally, and asks clarifying questions when the request is underspecified. That makes the interaction feel less transactional and much closer to a real concierge exchange.",
       },
       {
         title: "Natural language scheduling",
-        body: "Handles complex scheduling in plain English. 'Any Friday or Saturday except next weekend, between 7 and 9' gets parsed into structured constraints — weekday preferences, date ranges, time windows, and exceptions — without requiring forms or filters.",
+        body: "Complex timing requests can be expressed in plain English and converted into structured constraints such as day preferences, date ranges, time windows, and exclusions. The user never has to translate their intent into rigid form fields.",
       },
       {
         title: "Autonomous tool use",
-        body: "The agent decides which actions to take during a conversation — searching for venues, checking availability, resolving scheduling conflicts, refining results — using six specialised tool functions it selects on its own based on what the conversation needs.",
+        body: "The agent chooses its own next action during a conversation, whether that means searching venues, checking availability, resolving conflicts, or refining the result set. The tool layer gives it room to act instead of just respond.",
       },
       {
         title: "Conversation reliability",
-        body: "Stays stable over long, multi-turn conversations. A message sanitiser runs before every inference call, repairing broken exchange sequences and stripping orphan messages that would otherwise cause the AI to fail or drift.",
+        body: "Long conversations stay stable because a sanitization layer repairs broken message sequences before each inference call. That reliability work matters more than it sounds when you want an agent to feel dependable under real usage.",
       },
       {
         title: "Production-grade backend",
-        body: "FastAPI with SQLAlchemy for persistent state. Encrypted storage for sensitive data. Jobs survive service restarts via database-backed management. One-click deploy with Docker and Render.",
+        body: "Under the hood, the system uses FastAPI and SQLAlchemy for persistence, encrypted storage for sensitive information, and job management that survives restarts. It is built like a product, not just a demo.",
       },
     ],
     techStack: [
@@ -187,14 +187,14 @@ export const projects: Project[] = [
       { category: "Infrastructure", items: ["Docker", "Render", "render.yaml one-click deploy"] },
     ],
     lessons:
-      "The agent could handle complex multi-step scheduling from week one, but staying reliable over long conversations took another month of engineering. Reliability work — sanitising orphan messages, repairing broken context, recovering from drift — had more impact than any new feature. The other hard lesson was intent parsing: “not too late” means different things to different people, so the constraint system had to be flexible enough to ask rather than assume.",
+      "The interesting lesson here was that capability and trust are different problems. The agent could reason about scheduling early on, but getting it to behave reliably over longer conversations took much more engineering. Another big takeaway: phrases like 'not too late' only work if the system knows when to ask instead of pretending it knows.",
   },
   {
     slug: "pantrychef",
     title: "PantryChef",
-    tagline: "Scan your pantry. AI tells you what to cook.",
+    tagline: "The cooking app that starts with what you already have.",
     description:
-      "A native iOS kitchen companion. Scan what’s in your pantry — via receipts, barcodes, or camera — and get AI-powered recipe suggestions, substitutions, and meal plans based on what you actually have.",
+      "PantryChef is a native iOS app that turns your actual ingredients into useful meal ideas, recipe suggestions, and shopping plans instead of another generic list of dishes.",
     status: "ios",
     statusLabel: "iOS App — TestFlight Coming Soon",
     tags: ["Swift", "SwiftUI", "GPT-4o", "Vision OCR", "SFSpeechRecognizer", "iOS 17", "Supabase"],
@@ -206,29 +206,29 @@ export const projects: Project[] = [
     ],
     heroGradient: "from-emerald-500/20 via-transparent to-transparent",
     overview:
-      "PantryChef starts from what’s already in your kitchen. Snap a photo of your fridge, scan a receipt, or scan a barcode — the app builds your pantry inventory, then uses AI to suggest recipes you can actually make right now. It tracks expiry dates, generates shopping lists, and lets you cook hands-free with voice-guided step-by-step instructions.",
+      "Most recipe apps begin with inspiration and end with a grocery run. PantryChef starts where real life starts: whatever is already in your kitchen. The app helps users capture ingredients through multiple input methods, turns that into a working pantry inventory, and then recommends what to cook, what to use up, and what to buy next.",
     problem:
-      "Recipe apps tell you what to buy. PantryChef tells you what to cook. It starts from your actual ingredients, ranks recipes by how closely they match what you have, flags items approaching expiry, and helps you use what’s already there — reducing waste and unnecessary grocery trips.",
+      "People rarely need more recipe content. They need help making dinner with what they already have. PantryChef reframes the problem around pantry reality, ingredient expiry, and low-friction cooking support, which makes it much more practical than the average food app.",
     features: [
       {
         title: "Intelligent ingredient capture",
-        body: "Four ways to build your pantry: type it in, scan a barcode, photograph a receipt, or snap a cookbook page. Expiry tracking with visual urgency indicators ensures nothing goes to waste. Every recipe card shows what percentage of ingredients you already have.",
+        body: "Users can build their pantry by typing, scanning barcodes, reading receipts, or snapping images. Expiry tracking and ingredient coverage on recipe cards make the app immediately useful instead of waiting for some perfect setup state.",
       },
       {
         title: "AI-powered recipe intelligence",
-        body: "Ask natural questions — 'What can I make tonight?', 'Use up what’s expiring', 'What can I do with leftover chicken?' — and get recipe suggestions matched to your pantry. Includes substitution suggestions with confidence ratings and recipe import from any URL.",
+        body: "Users can ask natural questions like what they can cook tonight or how to use up ingredients that are about to expire. The AI responds with recipe ideas, substitution suggestions, and imports from recipe URLs when needed.",
       },
       {
         title: "Hands-free Cook Mode",
-        body: "Full-screen, step-by-step cooking with per-step timers, voice readout, and voice commands — 'next', 'repeat', 'start timer'. The dark interface is designed for kitchen conditions: readable at arm’s length with wet hands.",
+        body: "Cook Mode is designed for real kitchen conditions: large step-by-step guidance, per-step timers, voice readout, and voice commands such as next, repeat, and start timer. It is optimized for limited attention and hands-busy moments.",
       },
       {
         title: "Meal planning and waste reduction",
-        body: "Plan your week with a breakfast, lunch, and dinner calendar. Shopping lists auto-generate from the plan, accounting for what’s already in your pantry — so you buy only what you need.",
+        body: "The planning layer helps users map meals across the week and auto-generate shopping lists that account for what is already in stock. That keeps the app anchored in utility, not just inspiration.",
       },
       {
         title: "Production-grade architecture",
-        body: "MVVM with centralised state management. The storage layer is protocol-based — swapping from in-memory to Supabase requires changing a single file. Database migrations already written, automated builds via XcodeGen, and ready for TestFlight distribution.",
+        body: "Underneath the UI is a clean MVVM architecture with centralized state and a storage layer designed to swap implementations cleanly. It is set up for growth, with migrations prepared, automated builds via XcodeGen, and a path to TestFlight already in place.",
       },
     ],
     techStack: [
@@ -238,38 +238,38 @@ export const projects: Project[] = [
       { category: "Build", items: ["XcodeGen", "project.yml", "TestFlight"] },
     ],
     lessons:
-      "Each input method — manual entry, barcode scan, camera OCR, voice — maps to a distinct moment in the user’s day. Barcode when unpacking groceries, camera for a handwritten recipe card, voice when your hands are covered in flour. Designing around when each modality naturally occurs shaped the entire interaction model and made the multi-modal stack feel purposeful rather than gimmicky.",
+      "The most important insight was that each input method belongs to a different moment: barcode when unpacking groceries, OCR for receipts or recipe cards, and voice when hands are occupied. Designing around those moments made the product feel intentional rather than overloaded.",
   },
 ];
 
 export const secondaryProjects: SecondaryProject[] = [
   {
     title: "Movie Recommender",
-    description: "Recommender system encoding films as high-dimensional vectors with nested embeddings for director and actor filmographies. Applies nearest-neighbour similarity search across text, numeric, and categorical features.",
+    description: "A recommendation engine that models films as rich vector representations, then uses nearest-neighbor search to find better matches across text, metadata, and filmography context.",
     tags: ["Python", "Embeddings", "Nearest-Neighbour Search", "Vector Similarity"],
     accent: "#f59e0b",
   },
   {
     title: "AI Writing Assistant",
-    description: "Cloud-based text editor leveraging RAG, embeddings, semantic search, and caching for context-aware editing and feedback. Overlapping chunking with TTL-based eviction and a debounced UI to minimise redundant API calls.",
+    description: "A cloud writing tool that uses retrieval, embeddings, semantic search, and caching to deliver context-aware editing help without making the experience feel sluggish or over-engineered.",
     tags: ["RAG", "Semantic Search", "Embeddings", "Knowledge Graphs", "Caching"],
     accent: "#818cf8",
   },
   {
     title: "TravelAgent",
-    description: "Flight comparison engine that resolves airports, dispatches searches across multiple booking platforms, and scores offers by value, duration, and layover quality.",
+    description: "A flight search engine that resolves airport ambiguity, queries multiple providers, and ranks itineraries by value instead of dumping raw options on the user.",
     tags: ["Python", "FastAPI", "Pydantic", "Amadeus API", "Kiwi API"],
     accent: "#38bdf8",
   },
   {
     title: "BlindDuel",
-    description: "An iOS spatial audio game where players navigate and compete using only sound, head-gesture input, and haptic feedback. All audio assets procedurally generated.",
+    description: "An iOS spatial-audio game built around sound, haptics, and head-gesture input, creating competitive play without relying on visual cues.",
     tags: ["Swift", "iOS 15+", "Spatial Audio", "Core Haptics", "XcodeGen"],
     accent: "#f472b6",
   },
   {
     title: "Wavelength",
-    description: "Connects to Spotify, analyses your listening patterns across audio features, and maps them to a personality archetype with colour, aesthetic, and soundtrack.",
+    description: "A Spotify-connected experience that analyzes listening behavior and turns it into a personality-driven aesthetic profile with color, mood, and soundtrack.",
     tags: ["Python", "FastAPI", "Spotify API", "NumPy", "OAuth 2.0"],
     accent: "#a3e635",
   },

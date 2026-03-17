@@ -696,7 +696,7 @@ export default function Home() {
               transition={{ delay: 0.78, duration: 0.7 }}
               style={{ fontSize: "clamp(0.95rem, 1.5vw, 1.15rem)", color: "var(--text-secondary)", lineHeight: 1.8, maxWidth: 540, margin: "0 0 36px" }}
             >
-              I design and build software end to end — AI platforms, data intelligence systems, and native mobile applications. Production software at Goldman Sachs by day; independent projects by night.
+              I design and build AI products, data-intensive platforms, and mobile applications with equal attention to technical quality and product clarity. By day, I work on production systems at Goldman Sachs. Independently, I take products from concept to launch.
             </motion.p>
 
             <motion.div
@@ -774,7 +774,7 @@ export default function Home() {
               <h2 className="velocity-skew" style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 700, letterSpacing: "-0.02em", margin: 0 }}>Case studies.</h2>
             </div>
             <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", maxWidth: 360, lineHeight: 1.7 }}>
-              Enterprise platforms by day, independent products by night. Each case study below was designed, built, and deployed end to end.
+              A selection of work that reflects how I approach product, architecture, and execution from initial concept through delivery.
             </p>
           </motion.div>
 
@@ -804,6 +804,9 @@ export default function Home() {
           >
             <p style={{ fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 10 }}>Other Work</p>
             <h2 className="velocity-skew" style={{ fontSize: "clamp(22px, 3vw, 36px)", fontWeight: 700, letterSpacing: "-0.02em", margin: 0 }}>More projects.</h2>
+            <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", maxWidth: 520, lineHeight: 1.7, margin: "14px 0 0" }}>
+              Additional projects, experiments, and product explorations that highlight breadth across domains and technologies.
+            </p>
           </motion.div>
 
           {/* Top row: 3 cards */}
@@ -889,7 +892,7 @@ export default function Home() {
               </h2>
               <BlurReveal delay={0.25}>
                 <p style={{ fontSize: "1.05rem", lineHeight: 1.85, color: "var(--text-secondary)", maxWidth: 600, marginTop: 36 }}>
-                  Every project begins with the structure underneath — how data flows, where boundaries belong, what the system needs to endure over time. I write software I&#39;d want to inherit two years from now.
+                  Good software does more than function well. It creates clarity, improves decision-making, and scales without unnecessary friction. I care about architecture because it shapes how well a product performs over time.
                 </p>
               </BlurReveal>
             </div>
@@ -900,10 +903,10 @@ export default function Home() {
         <section style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", background: "var(--bg-card)" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto", padding: mobile ? "40px 20px" : "60px 40px", display: "grid", gridTemplateColumns: mobile ? "repeat(2, 1fr)" : "repeat(4, 1fr)", gap: 0 }}>
             {[
-              { headline: "Enterprise", sub: "AI platforms in production" },
-              { headline: "Multi-LLM", sub: "Orchestration & guardrails" },
-              { headline: "Full stack", sub: "Backend to native mobile" },
-              { headline: "4 years", sub: "Professional engineering" },
+              { headline: "Production", sub: "Systems built for scale" },
+              { headline: "AI-native", sub: "LLMs, retrieval, agents" },
+              { headline: "Full stack", sub: "Product, backend, frontend" },
+              { headline: "4+ years", sub: "Professional engineering" },
             ].map((s, i) => (
               <motion.div key={i}
                 initial={{ opacity: 0, y: 16 }}
@@ -932,10 +935,10 @@ export default function Home() {
             </BlurReveal>
             <div style={{ display: "grid", gridTemplateColumns: mobile ? "1fr" : "repeat(4, 1fr)", gap: 1, background: "var(--border)" }}>
               {[
-                { num: "01", title: "Research", desc: "Understand the domain deeply. Study existing solutions, identify gaps, map user behaviour. Nothing gets built until the territory is clear." },
-                { num: "02", title: "Architect", desc: "Design the system before writing a single line of code. Define boundaries, data flow, and interfaces. Every structural decision is deliberate and documented." },
-                { num: "03", title: "Build", desc: "Implement across the entire surface — backend, frontend, infrastructure — with tests at every layer. One engineer, no seams." },
-                { num: "04", title: "Ship & Iterate", desc: "Deploy, instrument, and monitor. Iterate based on how real users actually behave — not assumptions. Software that isn’t running isn’t finished." },
+                { num: "01", title: "Define the problem", desc: "Every engagement begins with clarity on the user need, business objective, and the constraint that matters most. Good execution depends on a precise starting point." },
+                { num: "02", title: "Design the system", desc: "I shape the product experience and technical architecture together so the implementation supports the product from the outset." },
+                { num: "03", title: "Build end to end", desc: "I work across backend, frontend, infrastructure, and AI workflows to deliver cohesive systems rather than disconnected layers." },
+                { num: "04", title: "Ship and refine", desc: "Once a product is live, real usage provides the clearest signal. That is where refinement becomes disciplined rather than speculative." },
               ].map((step, i) => (
                 <motion.div key={step.num}
                   initial={{ opacity: 0, y: 20 }}
@@ -959,13 +962,13 @@ export default function Home() {
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
                 <p style={{ fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 16 }}>About</p>
                 <h2 className="velocity-skew" style={{ fontSize: "clamp(26px, 3.5vw, 44px)", fontWeight: 700, letterSpacing: "-0.025em", lineHeight: 1.15, margin: "0 0 28px" }}>
-                  Across the<br />full stack.
+                  Technical depth.<br />Product instinct.
                 </h2>
                 <p style={{ color: "var(--text-secondary)", lineHeight: 1.85, fontSize: "0.95rem", margin: "0 0 18px" }}>
-                  Software engineer building enterprise AI platforms, data intelligence systems, and native mobile applications. I care about the architecture underneath as much as the experience on top.
+                  I&apos;m a software engineer focused on technically demanding products, with the same level of attention given to usability, clarity, and long-term maintainability.
                 </p>
                 <p style={{ color: "var(--text-secondary)", lineHeight: 1.85, fontSize: "0.95rem", margin: 0 }}>
-                  Professionally, I design and ship production systems at scale — multi-LLM orchestration, RAG pipelines, and financial infrastructure. Independently, I build and launch my own products end to end.
+                  Professionally, I build production systems in finance and AI. Independently, I develop products from initial idea through launch. The through-line is consistent: rigorous engineering, thoughtful product decisions, and systems that remain clear under complexity.
                 </p>
               </motion.div>
             </div>
@@ -1000,13 +1003,13 @@ export default function Home() {
           <div style={{ maxWidth: 640, margin: "0 auto" }}>
             <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ textAlign: "center", marginBottom: 52 }}>
               <p style={{ fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 16 }}>Contact</p>
-              <h2 className="velocity-skew" style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 700, letterSpacing: "-0.025em", margin: "0 0 14px" }}>Let&#39;s talk.</h2>
-              <p style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>Have a project in mind? Let&#39;s discuss how I can help.</p>
+              <h2 className="velocity-skew" style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 700, letterSpacing: "-0.025em", margin: "0 0 14px" }}>Let&apos;s talk.</h2>
+              <p style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>If you&apos;re building something ambitious and need an engineer who can contribute across both product and implementation, I&apos;d welcome the conversation.</p>
             </motion.div>
 
             {sent ? (
               <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} style={{ padding: "28px", borderRadius: 16, background: "rgba(74,222,128,0.06)", border: "1px solid rgba(74,222,128,0.18)", color: "#4ade80", textAlign: "center" }}>
-                Message sent. I&#39;ll get back to you soon.
+                Message received. I&apos;ll get back to you shortly.
               </motion.div>
             ) : (
               <form onSubmit={handleContact} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -1021,7 +1024,7 @@ export default function Home() {
                     />
                   ))}
                 </div>
-                <textarea required rows={5} placeholder="What are you working on?"
+                <textarea required rows={5} placeholder="What are you building, and where do you want help?"
                   value={contactForm.message}
                   onChange={e => setContactForm({ ...contactForm, message: e.target.value })}
                   style={{ padding: "14px 18px", borderRadius: 10, background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: "0.875rem", resize: "vertical", outline: "none", fontFamily: "inherit", transition: "border-color .2s" }}
@@ -1057,7 +1060,7 @@ export default function Home() {
               style={{ marginBottom: mobile ? 40 : 56 }}
             >
               <h3 style={{ fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.15, margin: 0 }}>
-                Let&apos;s build<br />something great<span style={{ color: "var(--accent)" }}>.</span>
+                Building something ambitious<br />and need the right partner<span style={{ color: "var(--accent)" }}>?</span>
               </h3>
             </motion.div>
 
@@ -1068,7 +1071,7 @@ export default function Home() {
                   TO<span style={{ color: "var(--accent)" }}>.</span>
                 </span>
                 <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", marginTop: 10, lineHeight: 1.6 }}>
-                  Software engineer building intelligent<br />systems from architecture to interface.
+                  Software engineer building intelligent<br />products from architecture to interface.
                 </p>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -1101,7 +1104,7 @@ export default function Home() {
             {/* Bottom bar */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 20, flexWrap: "wrap", gap: 12 }}>
               <span style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>&copy; {new Date().getFullYear()} Tinashe Osewe</span>
-              <span style={{ fontSize: "0.7rem", color: "var(--text-muted)", letterSpacing: "0.04em" }}>Designed &amp; built from scratch with Next.js</span>
+              <span style={{ fontSize: "0.7rem", color: "var(--text-muted)", letterSpacing: "0.04em" }}>Designed and built from scratch in Next.js</span>
             </div>
           </div>
         </footer>
