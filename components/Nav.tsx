@@ -9,6 +9,15 @@ const SnakeGame = dynamic(() => import("@/components/SnakeGame"), { ssr: false }
 const NAV_LINKS: [string, string][] = [["projects","Work"],["about","About"],["contact","Contact"]];
 
 function scrollToSection(id: string) {
+  const globalWindow = window as typeof window & {
+    __navigateSection?: (section: string) => void;
+  };
+
+  if (typeof globalWindow.__navigateSection === "function") {
+    globalWindow.__navigateSection(id);
+    return;
+  }
+
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: "smooth" });
 }

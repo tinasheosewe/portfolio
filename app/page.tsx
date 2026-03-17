@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useInView } from "framer-motion";
 import { ArrowUpRight, ArrowLeft, ExternalLink, Linkedin, Github } from "lucide-react";
 import { projects, secondaryProjects } from "@/lib/projects";
@@ -330,13 +330,53 @@ const FadeUp = ({ children, delay = 0, style = {} }: { children: React.ReactNode
   </motion.div>
 );
 
+const SECTION_IDS = ["hero", "projects", "about", "contact"] as const;
+const CASE_STUDY_SECTION_IDS = ["overview", "problem", "features", "techstack", "lessons"] as const;
+const CASE_STUDY_SECTION_LABELS = ["Overview", "Problem", "Built", "Stack", "Lessons"] as const;
+
+type SectionId = (typeof SECTION_IDS)[number];
+
+type PortfolioHistoryState = {
+  __portfolioNav: true;
+  section: SectionId;
+  projectSlug: string | null;
+};
+
+function createPortfolioHistoryState(section: SectionId, projectSlug: string | null): PortfolioHistoryState {
+  return { __portfolioNav: true, section, projectSlug };
+}
+
+function isPortfolioHistoryState(value: unknown): value is PortfolioHistoryState {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Partial<PortfolioHistoryState>;
+  return candidate.__portfolioNav === true && typeof candidate.section === "string";
+}
+
+function getHistoryUrl() {
+  return `${window.location.pathname}${window.location.search}`;
+}
+
+function scrollToPageSection(section: SectionId, behavior: ScrollBehavior) {
+  document.getElementById(section)?.scrollIntoView({ behavior, block: "start" });
+}
+
+function getActivePageSection(): SectionId {
+  const anchor = window.innerHeight * 0.35;
+  let currentSection: SectionId = "hero";
+
+  for (const section of SECTION_IDS) {
+    const element = document.getElementById(section);
+    if (!element) continue;
+    if (element.getBoundingClientRect().top <= anchor) currentSection = section;
+  }
+
+  return currentSection;
+}
+
 function CaseStudyOverlay({ project, onClose, onSelectProject, mobile }: { project: Project; onClose: () => void; onSelectProject: (slug: string) => void; mobile: boolean }) {
   const accent = accentColors[project.slug] ?? "var(--accent)";
   const overlayRef = useRef<HTMLDivElement>(null);
   const [activeSection, setActiveSection] = useState(0);
-
-  const sectionIds = ["overview", "problem", "features", "techstack", "lessons"];
-  const sectionLabels = ["Overview", "Problem", "Built", "Stack", "Lessons"];
 
   useEffect(() => {
     if (overlayRef.current) overlayRef.current.scrollTop = 0;
@@ -347,7 +387,7 @@ function CaseStudyOverlay({ project, onClose, onSelectProject, mobile }: { proje
     const container = overlayRef.current;
     if (!container) return;
     const handleScroll = () => {
-      const sections = sectionIds.map(id => container.querySelector(`[data-section="${id}"]`));
+      const sections = CASE_STUDY_SECTION_IDS.map(id => container.querySelector(`[data-section="${id}"]`));
       let current = 0;
       sections.forEach((el, i) => {
         if (el) {
@@ -379,10 +419,10 @@ function CaseStudyOverlay({ project, onClose, onSelectProject, mobile }: { proje
       {/* ── Sticky section dots (desktop only) ── */}
       {!mobile && (
         <div style={{ position: "fixed", right: 24, top: "50%", transform: "translateY(-50%)", zIndex: 950, display: "flex", flexDirection: "column", gap: 12, alignItems: "center" }}>
-          {sectionLabels.map((label, i) => (
+          {CASE_STUDY_SECTION_LABELS.map((label, i) => (
             <button
               key={label}
-              onClick={() => scrollToSection(sectionIds[i])}
+              onClick={() => scrollToSection(CASE_STUDY_SECTION_IDS[i])}
               title={label}
               style={{
                 width: activeSection === i ? 10 : 6,
@@ -574,19 +614,125 @@ export default function Home() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const mobile = useIsMobile();
   const words = ["Software", "engineer.", "Intelligent", "systems.", "Delivered."];
+  const currentSectionRef = useRef<SectionId>("hero");
+  const applyingPopStateRef = useRef(false);
+
+  const writeHistoryState = useCallback((state: PortfolioHistoryState, mode: "push" | "replace") => {
+    if (mode === "push") {
+      window.history.pushState(state, "", getHistoryUrl());
+      return;
+    }
+
+    window.history.replaceState(state, "", getHistoryUrl());
+  }, []);
+
+  const navigateToSection = useCallback((section: SectionId, mode: "push" | "replace" = "push", behavior: ScrollBehavior = "smooth") => {
+    currentSectionRef.current = section;
+    setSelectedProject(null);
+    writeHistoryState(createPortfolioHistoryState(section, null), mode);
+    scrollToPageSection(section, behavior);
+  }, [writeHistoryState]);
+
+  const openProject = useCallback((slug: string, mode: "push" | "replace" = "push") => {
+    const project = projects.find((entry) => entry.slug === slug);
+    if (!project) return;
+
+    const section = currentSectionRef.current;
+    setSelectedProject(project);
+    writeHistoryState(createPortfolioHistoryState(section, slug), mode);
+  }, [writeHistoryState]);
+
+  const closeProject = useCallback((mode: "push" | "replace" = "push", behavior: ScrollBehavior = "smooth") => {
+    const section = currentSectionRef.current;
+    setSelectedProject(null);
+    writeHistoryState(createPortfolioHistoryState(section, null), mode);
+    scrollToPageSection(section, behavior);
+  }, [writeHistoryState]);
+
+  const applyHistoryState = useCallback((state: PortfolioHistoryState, behavior: ScrollBehavior) => {
+    currentSectionRef.current = state.section;
+    setSelectedProject(state.projectSlug ? projects.find((entry) => entry.slug === state.projectSlug) ?? null : null);
+    requestAnimationFrame(() => {
+      scrollToPageSection(state.section, behavior);
+      requestAnimationFrame(() => {
+        applyingPopStateRef.current = false;
+      });
+    });
+  }, []);
+
+  const syncCurrentSection = useCallback(() => {
+    if (applyingPopStateRef.current || selectedProject) return;
+
+    const activeSection = getActivePageSection();
+    if (activeSection === currentSectionRef.current) return;
+
+    currentSectionRef.current = activeSection;
+    writeHistoryState(createPortfolioHistoryState(activeSection, null), "replace");
+  }, [selectedProject, writeHistoryState]);
+
+  useEffect(() => {
+    const initialSection = getActivePageSection();
+    const initialState = isPortfolioHistoryState(window.history.state)
+      ? window.history.state
+      : createPortfolioHistoryState(initialSection, null);
+
+    currentSectionRef.current = initialState.section;
+    writeHistoryState(initialState, "replace");
+
+    if (initialState.section !== initialSection || initialState.projectSlug) {
+      applyingPopStateRef.current = true;
+      applyHistoryState(initialState, "auto");
+    }
+  }, [applyHistoryState, writeHistoryState]);
+
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      const state = isPortfolioHistoryState(event.state)
+        ? event.state
+        : createPortfolioHistoryState(getActivePageSection(), null);
+
+      applyingPopStateRef.current = true;
+      applyHistoryState(state, "auto");
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [applyHistoryState]);
+
+  useEffect(() => {
+    syncCurrentSection();
+
+    const handleScrollOrResize = () => syncCurrentSection();
+
+    window.addEventListener("scroll", handleScrollOrResize, { passive: true });
+    window.addEventListener("resize", handleScrollOrResize);
+
+    return () => {
+      window.removeEventListener("scroll", handleScrollOrResize);
+      window.removeEventListener("resize", handleScrollOrResize);
+    };
+  }, [selectedProject, syncCurrentSection]);
 
   // Expose project selector globally so the command palette can open overlays
   useEffect(() => {
-    (window as unknown as { __selectProject?: (slug: string) => void }).__selectProject = (slug: string) => {
-      const p = projects.find(pr => pr.slug === slug);
-      if (p) {
-        setSelectedProject(p);
-        // Scroll #projects into view so the overlay is visible
-        document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-      }
+    const globalWindow = window as typeof window & {
+      __selectProject?: (slug: string) => void;
+      __navigateSection?: (section: SectionId) => void;
     };
-    return () => { delete (window as unknown as { __selectProject?: unknown }).__selectProject; };
-  }, []);
+
+    globalWindow.__selectProject = (slug: string) => {
+      currentSectionRef.current = getActivePageSection();
+      openProject(slug);
+    };
+    globalWindow.__navigateSection = (section: SectionId) => {
+      navigateToSection(section);
+    };
+
+    return () => {
+      delete globalWindow.__selectProject;
+      delete globalWindow.__navigateSection;
+    };
+  }, [navigateToSection, openProject]);
 
   // Lock body scroll when overlay is open
   useEffect(() => {
@@ -597,13 +743,6 @@ export default function Home() {
     }
     return () => { document.body.style.overflow = ""; };
   }, [selectedProject]);
-
-  // Close overlay on hash change (nav clicks)
-  useEffect(() => {
-    const close = () => setSelectedProject(null);
-    window.addEventListener("hashchange", close);
-    return () => window.removeEventListener("hashchange", close);
-  }, []);
 
   async function handleContact(e: React.FormEvent) {
     e.preventDefault();
@@ -627,11 +766,10 @@ export default function Home() {
           <CaseStudyOverlay
             key={selectedProject.slug}
             project={selectedProject}
-            onClose={() => setSelectedProject(null)}
+            onClose={() => closeProject()}
             mobile={mobile}
             onSelectProject={(slug) => {
-              const p = projects.find(pr => pr.slug === slug);
-              if (p) setSelectedProject(p);
+              openProject(slug);
             }}
           />
         )}
@@ -705,11 +843,11 @@ export default function Home() {
               transition={{ delay: 0.85 }}
               style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}
             >
-              <MagneticButton onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })} className="glow-btn"
+              <MagneticButton onClick={() => navigateToSection("projects")} className="glow-btn"
                 style={{ padding: "13px 28px", borderRadius: 100, background: "var(--accent)", color: "var(--btn-face)", fontWeight: 700, fontSize: "0.85rem", letterSpacing: "0.04em", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6, border: "none" }}>
                 View work <ArrowUpRight size={15} />
               </MagneticButton>
-              <MagneticButton onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+              <MagneticButton onClick={() => navigateToSection("contact")}
                 style={{ padding: "13px 24px", borderRadius: 100, border: "1px solid var(--border-mid)", color: "var(--text-secondary)", fontSize: "0.85rem", textDecoration: "none", background: "none" }}>
                 Get in touch
               </MagneticButton>
@@ -787,7 +925,7 @@ export default function Home() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.07 }}
               >
-                <ProjectRow project={project} index={i} onSelect={() => setSelectedProject(project)} mobile={mobile} />
+                <ProjectRow project={project} index={i} onSelect={() => openProject(project.slug)} mobile={mobile} />
               </motion.div>
             ))}
           </div>
@@ -1077,7 +1215,7 @@ export default function Home() {
               <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 <span style={{ fontSize: "0.65rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-muted)" }}>Navigation</span>
                 {[["projects","Work"],["about","About"],["contact","Contact"]].map(([id, label]) => (
-                  <button key={id} onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })} style={{ background: "none", border: "none", padding: 0, fontSize: "0.82rem", color: "var(--text-secondary)", textDecoration: "none", transition: "color .2s", textAlign: "left" }}
+                  <button key={id} onClick={() => navigateToSection(id as SectionId)} style={{ background: "none", border: "none", padding: 0, fontSize: "0.82rem", color: "var(--text-secondary)", textDecoration: "none", transition: "color .2s", textAlign: "left" }}
                     onMouseEnter={e => (e.currentTarget.style.color = "var(--text-primary)")}
                     onMouseLeave={e => (e.currentTarget.style.color = "var(--text-secondary)")}>
                     {label}
