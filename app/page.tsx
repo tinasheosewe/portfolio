@@ -347,6 +347,15 @@ function createPortfolioHistoryState(section: SectionId, projectSlug: string | n
   return { __portfolioNav: true, section, projectSlug };
 }
 
+function getMergedHistoryState(nextState: Record<string, unknown>) {
+  const currentState = window.history.state;
+  const baseState = currentState && typeof currentState === "object"
+    ? currentState as Record<string, unknown>
+    : {};
+
+  return { ...baseState, ...nextState };
+}
+
 function isPortfolioHistoryState(value: unknown): value is PortfolioHistoryState {
   if (!value || typeof value !== "object") return false;
   const candidate = value as Partial<PortfolioHistoryState>;
@@ -631,12 +640,14 @@ export default function Home() {
   }, []);
 
   const writeHistoryState = useCallback((state: PortfolioHistoryState, mode: "push" | "replace") => {
+    const nextState = getMergedHistoryState(state);
+
     if (mode === "push") {
-      window.history.pushState(state, "", getHistoryUrl());
+      window.history.pushState(nextState, "", getHistoryUrl());
       return;
     }
 
-    window.history.replaceState(state, "", getHistoryUrl());
+    window.history.replaceState(nextState, "", getHistoryUrl());
   }, []);
 
   const navigateToSection = useCallback((section: SectionId, mode: "push" | "replace" = "push", behavior: ScrollBehavior = "smooth") => {
@@ -680,6 +691,15 @@ export default function Home() {
     currentSectionRef.current = activeSection;
     writeHistoryState(createPortfolioHistoryState(activeSection, null), "replace");
   }, [selectedProject, writeHistoryState]);
+
+  useEffect(() => {
+    const previousScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+
+    return () => {
+      window.history.scrollRestoration = previousScrollRestoration;
+    };
+  }, []);
 
   useEffect(() => {
     const initialSection = getActivePageSection();

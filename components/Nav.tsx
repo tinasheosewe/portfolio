@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Linkedin, Menu, X, Sun, Moon, Gamepad2 } from "lucide-react";
@@ -7,6 +7,23 @@ import { Linkedin, Menu, X, Sun, Moon, Gamepad2 } from "lucide-react";
 const SnakeGame = dynamic(() => import("@/components/SnakeGame"), { ssr: false });
 
 const NAV_LINKS: [string, string][] = [["projects","Work"],["about","About"],["contact","Contact"]];
+
+function getHistoryUrl() {
+  return `${window.location.pathname}${window.location.search}`;
+}
+
+function getMergedHistoryState(nextState: Record<string, unknown>) {
+  const currentState = window.history.state;
+  const baseState = currentState && typeof currentState === "object"
+    ? currentState as Record<string, unknown>
+    : {};
+
+  return { ...baseState, ...nextState };
+}
+
+function isGameOpenInHistory(value: unknown) {
+  return Boolean(value && typeof value === "object" && "__gameOpen" in value && (value as { __gameOpen?: unknown }).__gameOpen === true);
+}
 
 function scrollToSection(id: string) {
   const globalWindow = window as typeof window & {
@@ -28,6 +45,22 @@ export default function Nav() {
   const [gameOpen, setGameOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
 
+  const writeGameHistoryState = useCallback((open: boolean, mode: "push" | "replace") => {
+    const nextState = getMergedHistoryState({ __gameOpen: open });
+
+    if (mode === "push") {
+      window.history.pushState(nextState, "", getHistoryUrl());
+      return;
+    }
+
+    window.history.replaceState(nextState, "", getHistoryUrl());
+  }, []);
+
+  const setGameMode = useCallback((open: boolean, mode: "push" | "replace" = "push") => {
+    setGameOpen(open);
+    writeGameHistoryState(open, mode);
+  }, [writeGameHistoryState]);
+
   useEffect(() => {
     const saved = localStorage.getItem("theme") as "dark" | "light" | null;
     const initial = saved ?? "dark";
@@ -48,6 +81,20 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", h);
   }, []);
 
+  useEffect(() => {
+    const initialGameOpen = isGameOpenInHistory(window.history.state);
+
+    setGameOpen(initialGameOpen);
+    writeGameHistoryState(initialGameOpen, "replace");
+
+    const handlePopState = (event: PopStateEvent) => {
+      setGameOpen(isGameOpenInHistory(event.state));
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [writeGameHistoryState]);
+
 
 
   // Lock body scroll when menu or game open
@@ -59,10 +106,10 @@ export default function Nav() {
   // Close game on Escape
   useEffect(() => {
     if (!gameOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setGameOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setGameMode(false); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [gameOpen]);
+  }, [gameOpen, setGameMode]);
 
   return (
     <>
@@ -87,7 +134,7 @@ export default function Nav() {
                 {label}
               </button>
             ))}
-            <button className="nav-play-btn" onClick={() => setGameOpen(true)} style={{ display: "flex", alignItems: "center", gap: 4, background: "none", border: "none", padding: 0, fontSize: "0.8rem", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-muted)", textDecoration: "none", transition: "color .2s" }}
+            <button className="nav-play-btn" onClick={() => setGameMode(true)} style={{ display: "flex", alignItems: "center", gap: 4, background: "none", border: "none", padding: 0, fontSize: "0.8rem", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--text-muted)", textDecoration: "none", transition: "color .2s" }}
               onMouseEnter={e => (e.currentTarget.style.color = "var(--text-primary)")}
               onMouseLeave={e => (e.currentTarget.style.color = "var(--text-muted)")}>
               <Gamepad2 size={14} /> Play
@@ -188,7 +235,7 @@ export default function Nav() {
               <h2 style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--text-primary)", margin: 0, letterSpacing: "-0.02em" }}>Snake</h2>
               <p style={{ color: "var(--text-muted)", fontSize: "0.75rem", margin: "2px 0 0", fontFamily: "var(--font-mono, monospace)" }}>Take a break.</p>
             </div>
-            <button onClick={() => setGameOpen(false)} aria-label="Close game"
+            <button onClick={() => setGameMode(false)} aria-label="Close game"
               style={{ background: "none", border: "none", padding: 4, color: "var(--text-muted)", transition: "color .2s" }}
               onMouseEnter={e => (e.currentTarget.style.color = "var(--text-primary)")}
               onMouseLeave={e => (e.currentTarget.style.color = "var(--text-muted)")}>
