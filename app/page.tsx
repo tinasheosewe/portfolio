@@ -227,14 +227,15 @@ function ProjectRow({ project, index, onSelect, mobile }: { project: typeof proj
       <motion.div
         style={{
           borderBottom: "1px solid var(--border)",
-          padding: mobile ? "20px 0" : "28px 0",
+          paddingTop: mobile ? 20 : 28,
+          paddingBottom: mobile ? 20 : 28,
+          paddingLeft: !mobile && hovered ? 20 : 0,
+          paddingRight: !mobile && hovered ? 8 : 0,
           display: "grid",
           gridTemplateColumns: mobile ? "1fr auto" : "60px 1fr auto",
           alignItems: "center",
           gap: mobile ? 12 : 24,
-          transition: "padding .3s ease",
-          paddingLeft: !mobile && hovered ? 20 : 0,
-          paddingRight: !mobile && hovered ? 8 : 0,
+          transition: "padding-left .3s ease, padding-right .3s ease",
           position: "relative",
           overflow: "visible",
         }}
