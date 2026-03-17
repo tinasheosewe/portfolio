@@ -78,7 +78,7 @@ export const projects: Project[] = [
       { category: "Infrastructure", items: ["Docker", "Render"] },
     ],
     lessons:
-      "The hardest part was not collecting data. It was making wildly different signals feel comparable enough to drive a trustworthy ranking. Once everything could be normalized onto a shared scale, the product clicked. Good data architecture ended up being the real differentiator, not just data volume.",
+      "The real challenge was not scoring listings. It was earning trust in the score. A ranking system only becomes useful when users can feel that the tradeoffs are sensible and consistent, which meant spending as much effort on normalization and weighting logic as on data collection itself.",
   },
   {
     slug: "persona",
@@ -135,7 +135,7 @@ export const projects: Project[] = [
       { category: "Infrastructure", items: ["Docker", "Render", "Multi-stage build"] },
     ],
     lessons:
-      "The key lesson was that more context does not automatically mean better answers. Early versions overfed the model and it became vague. The real quality issue was often bad retrieval, not weak generation. Separating those two problems made the system noticeably smarter.",
+      "The core insight was that a convincing persona depends less on raw recall than on coherence. The model needed the right facts, relationships, and patterns in the right shape; otherwise it sounded informed but not authentic. Structure mattered as much as retrieval quality.",
   },
   {
     slug: "concierge",
@@ -187,7 +187,7 @@ export const projects: Project[] = [
       { category: "Infrastructure", items: ["Docker", "Render", "render.yaml one-click deploy"] },
     ],
     lessons:
-      "The interesting lesson here was that capability and trust are different problems. The agent could reason about scheduling early on, but getting it to behave reliably over longer conversations took much more engineering. Another big takeaway: phrases like 'not too late' only work if the system knows when to ask instead of pretending it knows.",
+      "The important lesson was that users rarely arrive with fully specified preferences. The product became more useful once it treated ambiguity as part of the job rather than an error condition. In practice, asking the right follow-up question was often more valuable than returning more options.",
   },
   {
     slug: "pantrychef",
@@ -238,7 +238,7 @@ export const projects: Project[] = [
       { category: "Build", items: ["XcodeGen", "project.yml", "TestFlight"] },
     ],
     lessons:
-      "The most important insight was that each input method belongs to a different moment: barcode when unpacking groceries, OCR for receipts or recipe cards, and voice when hands are occupied. Designing around those moments made the product feel intentional rather than overloaded.",
+      "The strongest product insight was that pantry data is never perfectly current, so the app could not depend on perfect inventory to be useful. It had to work well with partial, messy, constantly changing information. Designing for that reality made the experience far more practical.",
   },
 ];
 
