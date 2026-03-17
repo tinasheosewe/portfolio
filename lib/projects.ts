@@ -172,8 +172,8 @@ export const projects: Project[] = [
         body: "The agent chooses its own next action during a conversation, whether that means searching venues, checking availability, resolving conflicts, or refining the result set. The tool layer gives it room to act instead of just respond.",
       },
       {
-        title: "Conversation reliability",
-        body: "Long conversations stay stable because a sanitization layer repairs broken message sequences before each inference call. That reliability work matters more than it sounds when you want an agent to feel dependable under real usage.",
+        title: "Preference-aware recommendations",
+        body: "Concierge does more than return availability. It weighs neighborhood, timing, party size, and stated preferences together so the suggestions feel curated rather than mechanically filtered.",
       },
       {
         title: "Production-grade backend",
@@ -227,8 +227,8 @@ export const projects: Project[] = [
         body: "The planning layer helps users map meals across the week and auto-generate shopping lists that account for what is already in stock. That keeps the app anchored in utility, not just inspiration.",
       },
       {
-        title: "Production-grade architecture",
-        body: "Underneath the UI is a clean MVVM architecture with centralized state and a storage layer designed to swap implementations cleanly. It is set up for growth, with migrations prepared, automated builds via XcodeGen, and a path to TestFlight already in place.",
+        title: "Pantry-aware planning",
+        body: "Meal planning is tied directly to what is already on hand, so shopping lists stay practical, recipes stay relevant, and the app helps reduce waste instead of generating more friction.",
       },
     ],
     techStack: [
