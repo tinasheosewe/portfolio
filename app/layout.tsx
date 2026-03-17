@@ -21,6 +21,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://tinasheosewe.com"),
   title: "Tinashe Osewe — Software Engineer",
   description: "Software engineer building AI-powered products, enterprise platforms, and native mobile apps end to end. Goldman Sachs. New York.",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml", sizes: "any" }],
+    shortcut: [{ url: "/icon.svg", type: "image/svg+xml", sizes: "any" }],
+    apple: [{ url: "/icon.svg", type: "image/svg+xml", sizes: "any" }],
+  },
   keywords: ["software engineer", "AI engineer", "full stack developer", "Goldman Sachs", "New York", "FastAPI", "Next.js", "LangChain", "Swift", "TypeScript", "portfolio"],
   authors: [{ name: "Tinashe Osewe", url: "https://tinasheosewe.com" }],
   creator: "Tinashe Osewe",
