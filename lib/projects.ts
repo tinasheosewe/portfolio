@@ -81,61 +81,61 @@ export const projects: Project[] = [
       "The real challenge was not scoring listings. It was earning trust in the score. A ranking system only becomes useful when users can feel that the tradeoffs are sensible and consistent, which meant spending as much effort on normalization and weighting logic as on data collection itself.",
   },
   {
-    slug: "persona",
-    title: "Persona",
-    tagline: "A conversational AI persona grounded in memory, structure, and voice.",
+    slug: "repolens",
+    title: "RepoLens",
+    tagline: "A repository intelligence workspace for navigating codebases with graph-backed analysis.",
     description:
-      "Persona turns someone's documents, writing, and records into a conversational AI that carries their knowledge, patterns, and voice with surprising fidelity.",
-    liveUrl: "https://chatbot-ui-rn18.onrender.com/",
+      "RepoLens turns a codebase into a queryable graph so engineers can inspect architecture, trace change impact, surface hotspots, and ask grounded questions about how the system fits together.",
+    liveUrl: "https://repolens-b7n2.onrender.com/",
     status: "live",
     statusLabel: "Live",
-    tags: ["FastAPI", "LangChain", "ChromaDB", "Next.js", "PostgreSQL", "Neo4j", "RAG", "BM25"],
+    tags: ["FastAPI", "React", "TypeScript", "Python", "Static Analysis", "Code Graph", "Render"],
     stats: [
-      { label: "AI providers supported", value: "4+" },
-      { label: "Memory tiers", value: "4" },
-      { label: "Retrieval passes", value: "2" },
-      { label: "Storage backends", value: "Postgres + Neo4j" },
+      { label: "Analysis surfaces", value: "10+" },
+      { label: "Repository sources", value: "Local + remote" },
+      { label: "Supported stacks", value: "Python + TS" },
+      { label: "Deployment", value: "Single service" },
     ],
     heroGradient: "from-violet-500/20 via-transparent to-transparent",
     overview:
-      "Many AI personas lose credibility after a few turns because they rely on prompts rather than durable memory. Persona was built to go further. It turns writing, notes, records, and conversations into structured memory, relationships, and patterns the model can use consistently, producing responses that feel grounded rather than generic.",
+      "Most codebase exploration still depends on grep, tribal knowledge, and slow manual tracing. RepoLens reframes that workflow as a proper product. It ingests a repository, builds a graph of analyzable source files and relationships, then exposes the structure through focused workflows for onboarding, dependency analysis, navigation, review, and architecture Q&A.",
     problem:
-      "There is a big gap between an assistant that can quote facts about someone and one that feels like it understands them. Off-the-shelf chatbots tend to flatten personality into generic prose. Persona closes that gap with structured ingestion, layered memory, and retrieval that is designed to preserve continuity rather than just surface related text.",
+      "Even strong engineers lose time building a mental model of an unfamiliar repository. Traditional tooling is good at locating files, but weak at explaining how symbols connect, where risk concentrates, or what really changes when a component moves. RepoLens was built to answer those higher-level questions with structure instead of guesswork.",
     features: [
       {
-        title: "Provider-independent AI layer",
-        body: "The AI layer is abstracted behind a shared interface, so OpenAI, Anthropic, Gemini, and Ollama can be swapped without rewiring the product. Retrieval and response generation can also use different models, which makes cost and quality tuning much more flexible.",
+        title: "Repository ingestion with automatic parser activation",
+        body: "A repository can be loaded from a local path or a remote Git URL, optionally pinned to a specific ref. The backend inspects the source tree, detects supported languages automatically, ignores generated and dependency directories, and builds a graph only from analyzable files so the model stays grounded in real structure.",
       },
       {
-        title: "Hybrid memory retrieval",
-        body: "Past context is retrieved through both semantic similarity and exact-match keyword search, then blended into a stronger result set. In practice, that hybrid approach was far more reliable than relying on either strategy alone.",
+        title: "Graph-backed code intelligence",
+        body: "The core product is a navigable graph of files, symbols, and relationships. That foundation powers impact analysis, dependency tracing, usage lookup, dead-code detection, circular dependency discovery, hotspot ranking, and path finding between two code elements without forcing the user to jump between raw search results.",
       },
       {
-        title: "Four-tier contextual memory",
-        body: "Memory operates in four layers: the recent exchange buffer, keyword recall over prior chats, semantic search across broader history, and graph-based retrieval from ingested source material. Together they create much better continuity than a simple sliding-window chat setup.",
+        title: "Exploration workflows instead of one generic dashboard",
+        body: "RepoLens breaks repository understanding into explicit workflows: onboarding for fast orientation, concept search for domain-level discovery, history drift for churn analysis, explorer paths between symbols, and workflow tools for PR review and refactor planning. That separation makes each analysis mode feel purposeful rather than overloaded.",
       },
       {
-        title: "Structured knowledge ingestion",
-        body: "Documents are turned into more than chunks. The system extracts people, events, concepts, and relationships into a knowledge graph that becomes the persona's long-term memory. Processing is concurrent and idempotent, which makes it easy to keep enriching the profile over time.",
+        title: "Grounded architecture Q&A",
+        body: "The Ask Repo flow does not answer from a blank prompt. It uses repository-aware tools to fetch overviews, concept matches, critical symbols, entry flows, drift signals, and file inspections before composing a response. That produces explanations that are tied to actual repository evidence instead of generic architecture prose.",
       },
       {
-        title: "Self-correcting retrieval",
-        body: "Before the model answers, a separate reasoning step checks whether the retrieved context is actually good enough. If not, the system queries again with a refined search, which cuts down on polished but wrong responses.",
+        title: "Interactive analysis UI",
+        body: "The frontend turns static analysis into something inspectable. Engineers can load repositories, filter graph views, inspect path results with source snippets, browse metrics, and move across analysis pages without losing the larger architectural picture.",
       },
       {
-        title: "Real-time streaming interface",
-        body: "Responses stream in real time over server-sent events, which makes the interaction feel alive instead of delayed. The platform also includes document management tools for uploading, deleting, re-indexing, and browsing source material with metadata.",
+        title: "Deeper than simple GitHub Copilot",
+        body: "RepoLens is better than Copilot when the problem is understanding a codebase, not writing the next line. It pre-parses the repo into a graph, so you can traverse relationships without repeated search, see clear entry points and execution flows, and answer architecture questions with far less context-window overhead.",
       },
     ],
     techStack: [
-      { category: "Backend", items: ["FastAPI", "Uvicorn", "LangChain", "ChromaDB", "HuggingFace sentence-transformers", "BM25"] },
-      { category: "Knowledge Graph", items: ["PostgreSQL", "SQLAlchemy", "Neo4j / Memgraph", "psycopg2", "GPT-4o-mini (JSON mode)"] },
-      { category: "Frontend", items: ["Next.js 16", "React 19", "Tailwind CSS 4", "SSE streaming", "pnpm"] },
-      { category: "AI Adapters", items: ["OpenAI", "Anthropic", "Ollama", "Google Gemini"] },
-      { category: "Infrastructure", items: ["Docker", "Render", "Multi-stage build"] },
+      { category: "Backend", items: ["FastAPI", "Uvicorn", "Typer CLI", "Pydantic", "Python"] },
+      { category: "Analysis Engine", items: ["Static analysis", "Code graph modeling", "Dependency analysis", "Impact analysis", "Path finding"] },
+      { category: "Frontend", items: ["React", "TypeScript", "Vite", "Interactive graph UI"] },
+      { category: "AI Layer", items: ["OpenAI-compatible architecture Q&A", "Tool-calling", "Structured UI responses"] },
+      { category: "Deployment", items: ["Render", "Single-service deploy", "Remote repo ingestion", "Session-scoped traces"] },
     ],
     lessons:
-      "The core insight was that a convincing persona depends less on raw recall than on coherence. The model needed the right facts, relationships, and patterns in the right shape; otherwise it sounded informed but not authentic. Structure mattered as much as retrieval quality.",
+      "The key product lesson was that repository understanding is not a single question. Engineers alternate between orientation, risk analysis, navigation, and explanation. RepoLens became much stronger once the interface reflected those distinct jobs and let the graph power each one differently instead of forcing everything through a single search box.",
   },
   {
     slug: "concierge",
@@ -243,6 +243,12 @@ export const projects: Project[] = [
 ];
 
 export const secondaryProjects: SecondaryProject[] = [
+  {
+    title: "Persona",
+    description: "A conversational AI persona that turns documents, records, and writing into structured memory, layered retrieval, and a more coherent long-term voice model.",
+    tags: ["FastAPI", "RAG", "Knowledge Graph", "ChromaDB", "Neo4j"],
+    accent: "#a78bfa",
+  },
   {
     title: "Movie Recommender",
     description: "A recommendation engine that models films as rich vector representations, then uses nearest-neighbor search to find better matches across text, metadata, and filmography context.",

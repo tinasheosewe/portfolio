@@ -8,10 +8,12 @@ import { projects } from "@/lib/projects";
 
 const accentColors: Record<string, string> = {
   apthunt: "#e8960c",
-  persona: "#a78bfa",
+  repolens: "#a78bfa",
   concierge: "#e8960c",
   pantrychef: "#4ade80",
 };
+
+const primaryProjectSlugs = projects.map((entry) => entry.slug);
 
 const FadeUp = ({ children, delay = 0, style = {} }: { children: React.ReactNode; delay?: number; style?: React.CSSProperties }) => (
   <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }} style={style}>
@@ -36,8 +38,8 @@ function useIsMobile(breakpoint = 768) {
 
 export default function CaseStudyClient({ project }: { project: Project }) {
   const accent = accentColors[project.slug] ?? "var(--accent)";
-  const others = ["apthunt","persona","concierge","pantrychef"].filter(s => s !== project.slug);
   const mobile = useIsMobile();
+  const remainingProjects = projects.filter((entry) => entry.slug !== project.slug);
 
   return (
     <main>
@@ -48,7 +50,7 @@ export default function CaseStudyClient({ project }: { project: Project }) {
         {/* Huge bg number */}
         {!mobile && (
           <div style={{ position: "absolute", right: -20, top: "50%", transform: "translateY(-60%)", fontSize: "clamp(160px,25vw,320px)", fontWeight: 900, letterSpacing: "-0.05em", color: `${accent}08`, pointerEvents: "none", userSelect: "none", lineHeight: 1 }}>
-            {String(["apthunt","persona","concierge","pantrychef"].indexOf(project.slug) + 1).padStart(2,"0")}
+            {String(primaryProjectSlugs.indexOf(project.slug) + 1).padStart(2, "0")}
           </div>
         )}
 
@@ -188,8 +190,8 @@ export default function CaseStudyClient({ project }: { project: Project }) {
       <section style={{ borderTop: "1px solid var(--border)", padding: mobile ? "48px 20px" : "80px 40px" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto" }}>
           <p style={{ fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--text-muted)", marginBottom: 32 }}>Next project</p>
-          <div style={{ display: "grid", gridTemplateColumns: mobile ? "1fr" : `repeat(${others.length > 2 ? 3 : others.length}, 1fr)`, gap: 1, background: "var(--border)" }}>
-            {projects.filter(p => p.slug !== project.slug).map((p) => {
+          <div style={{ display: "grid", gridTemplateColumns: mobile ? "1fr" : `repeat(${remainingProjects.length > 2 ? 3 : remainingProjects.length}, 1fr)`, gap: 1, background: "var(--border)" }}>
+            {remainingProjects.map((p) => {
               const nextAccent = accentColors[p.slug] ?? "var(--accent)";
               return (
                 <Link key={p.slug} href={`/projects/${p.slug}`} style={{ textDecoration: "none" }}>

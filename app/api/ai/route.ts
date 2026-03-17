@@ -7,8 +7,13 @@ import {
   getSkills,
   searchProjects,
 } from "@/lib/portfolio-data";
+import { projects, secondaryProjects } from "@/lib/projects";
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const mainProjectSummary = projects.map((project) => `${project.slug} (${project.title})`).join(", ");
+const secondaryProjectSummary = secondaryProjects
+  .map((project) => project.title.toLowerCase().replace(/\s+/g, "-"))
+  .join(", ");
 
 /* ── Rate limiter ── */
 const rateMap = new Map<string, number[]>();
@@ -38,7 +43,7 @@ const tools: OpenAI.Chat.Completions.ChatCompletionTool[] = [
           slug: {
             type: "string",
             description:
-              "Project slug or title (case-insensitive). Main projects: apthunt (AptHunt), persona (Persona), concierge (Concierge), pantrychef (PantryChef). Secondary: movie-recommender, writing-assistant, travel-agent, blindduel, wavelength",
+              `Project slug or title (case-insensitive). Main projects: ${mainProjectSummary}. Secondary: ${secondaryProjectSummary}`,
           },
         },
         required: ["slug"],
@@ -183,7 +188,7 @@ AVAILABLE BLOCK TYPES:
    { "type": "codeBlock", "language": "python", "code": "def score(listing):\\n  ...", "caption": "Scoring engine" }
 
 5. table — Data table
-   { "type": "table", "headers": ["Feature", "AptHunt", "Persona"], "rows": [["Memory", "No", "4-tier"]] }
+  { "type": "table", "headers": ["Feature", "AptHunt", "RepoLens"], "rows": [["Core engine", "Listing scoring", "Repository graph"]] }
 
 6. callout — Info/tip/insight box
    { "type": "callout", "variant": "insight", "content": "The adapter pattern..." }

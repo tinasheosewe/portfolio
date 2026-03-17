@@ -8,8 +8,7 @@ import type { Block } from "@/lib/block-types";
 
 /* ── Suggested prompts ── */
 const SUGGESTIONS = [
-
-  "Compare AptHunt and Persona’s architectures",
+  "Compare AptHunt and RepoLens architectures",
   "Why should I hire Tinashe?",
   "Show me the tech stack",
 ];
