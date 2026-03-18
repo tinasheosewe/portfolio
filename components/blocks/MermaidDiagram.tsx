@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 interface MermaidDiagramProps {
@@ -8,9 +9,11 @@ interface MermaidDiagramProps {
 
 export default function MermaidDiagram({ chart, caption }: MermaidDiagramProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
   const [svg, setSvg] = useState<string>("");
   const [error, setError] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [isExpanded, setIsExpanded] = useState(false);
   const [theme, setTheme] = useState("");
 
   // Watch for theme changes on <html data-theme>
@@ -136,6 +139,27 @@ export default function MermaidDiagram({ chart, caption }: MermaidDiagramProps) 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chart, theme]);
 
+  useEffect(() => {
+    setIsExpanded(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isExpanded) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsExpanded(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isExpanded]);
+
   if (error) {
     return (
       <div className="cmd-block-diagram cmd-block-diagram--error">
@@ -150,23 +174,66 @@ export default function MermaidDiagram({ chart, caption }: MermaidDiagramProps) 
   }
 
   return (
-    <div className="cmd-block-diagram">
-      {svg ? (
-        <div
-          ref={containerRef}
-          dangerouslySetInnerHTML={{ __html: svg }}
-          style={{ width: "100%", overflow: "auto" }}
-        />
-      ) : (
-        <div style={{ padding: 24, textAlign: "center", color: "var(--text-muted)", fontSize: "0.8rem" }}>
-          Rendering diagram…
+    <>
+      <div className="cmd-block-diagram">
+        <div className="cmd-block-diagram__toolbar">
+          <span className="cmd-block-diagram__hint">Architecture diagram</span>
+          {svg && (
+            <button type="button" className="cmd-block-diagram__button" onClick={() => setIsExpanded(true)}>
+              Expand diagram
+            </button>
+          )}
+        </div>
+        {svg ? (
+          <div
+            className="cmd-block-diagram__preview"
+            role="button"
+            tabIndex={0}
+            onClick={() => setIsExpanded(true)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                setIsExpanded(true);
+              }
+            }}
+            aria-label="Expand architecture diagram"
+          >
+            <div
+              ref={containerRef}
+              dangerouslySetInnerHTML={{ __html: svg }}
+              style={{ width: "100%", overflow: "auto" }}
+            />
+          </div>
+        ) : (
+          <div style={{ padding: 24, textAlign: "center", color: "var(--text-muted)", fontSize: "0.8rem" }}>
+            Rendering diagram…
+          </div>
+        )}
+        {caption && (
+          <p style={{ fontSize: "0.72rem", color: "var(--text-muted)", marginTop: 8, textAlign: "center" }}>
+            {caption}
+          </p>
+        )}
+      </div>
+
+      {isExpanded && svg && (
+        <div className="cmd-diagram-modal" role="dialog" aria-modal="true" aria-label="Expanded architecture diagram" onClick={() => setIsExpanded(false)}>
+          <div className="cmd-diagram-modal__panel" onClick={(event) => event.stopPropagation()}>
+            <div className="cmd-diagram-modal__header">
+              <div>
+                <p className="cmd-diagram-modal__eyebrow">Expanded view</p>
+                {caption && <p className="cmd-diagram-modal__caption">{caption}</p>}
+              </div>
+              <button type="button" className="cmd-diagram-modal__close" onClick={() => setIsExpanded(false)}>
+                Close
+              </button>
+            </div>
+            <div className="cmd-diagram-modal__body">
+              <div className="cmd-diagram-modal__canvas" dangerouslySetInnerHTML={{ __html: svg }} />
+            </div>
+          </div>
         </div>
       )}
-      {caption && (
-        <p style={{ fontSize: "0.72rem", color: "var(--text-muted)", marginTop: 8, textAlign: "center" }}>
-          {caption}
-        </p>
-      )}
-    </div>
+    </>
   );
 }

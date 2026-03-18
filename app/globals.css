@@ -859,8 +859,113 @@ body { transition: background 0.5s ease, color 0.4s ease; }
   background: var(--bg-card);
   overflow: hidden;
 }
+.cmd-block-diagram__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.cmd-block-diagram__hint {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.cmd-block-diagram__button {
+  border: 1px solid var(--border-mid);
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.72rem;
+  line-height: 1;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.cmd-block-diagram__button:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  background: var(--accent-dim);
+}
+.cmd-block-diagram__preview {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+}
 .cmd-block-diagram svg {
   max-width: 100%;
+  height: auto;
+}
+.cmd-diagram-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(8, 8, 8, 0.82);
+  backdrop-filter: blur(10px);
+}
+.cmd-diagram-modal__panel {
+  width: min(1180px, 100%);
+  max-height: min(88vh, 960px);
+  border: 1px solid var(--border-mid);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+.cmd-diagram-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.cmd-diagram-modal__eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.cmd-diagram-modal__caption {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.cmd-diagram-modal__close {
+  border: 1px solid var(--border-mid);
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.76rem;
+  line-height: 1;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.cmd-diagram-modal__close:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  background: var(--accent-dim);
+}
+.cmd-diagram-modal__body {
+  padding: 20px 22px 24px;
+  overflow: auto;
+  max-height: calc(88vh - 88px);
+}
+.cmd-diagram-modal__canvas {
+  min-width: fit-content;
+}
+.cmd-diagram-modal__canvas svg {
+  width: auto;
+  max-width: none;
   height: auto;
 }
 
@@ -871,5 +976,24 @@ body { transition: background 0.5s ease, color 0.4s ease; }
   .cmd-ba-columns { grid-template-columns: 1fr; gap: 12px; }
   .cmd-ba-divider { width: 100%; height: 1px; }
   .cmd-block-metrics { grid-template-columns: 1fr 1fr; }
+  .cmd-block-diagram { padding: 12px; }
+  .cmd-block-diagram__toolbar { align-items: flex-start; }
+  .cmd-diagram-modal { padding: 0; }
+  .cmd-diagram-modal__panel {
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .cmd-diagram-modal__header {
+    padding: 16px 16px 14px;
+  }
+  .cmd-diagram-modal__body {
+    padding: 16px;
+    max-height: calc(100vh - 78px);
+  }
 }
 
