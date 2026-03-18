@@ -114,7 +114,7 @@ export default function ProjectCaseStudyContent({ project, accent, mobile }: { p
       <FadeSection sectionId="decisions" style={{ marginBottom: 72 }}>
         <p style={{ ...sectionIntroStyle, color: accent, marginBottom: 18 }}>Key Decisions And Tradeoffs</p>
         <p style={{ fontSize: "0.92rem", lineHeight: 1.8, color: "var(--text-secondary)", margin: "0 0 24px" }}>
-          The value of the project was not just implementation. It was choosing the right abstractions, rejecting weaker paths, and accepting the right tradeoffs.
+          These choices determined how the product behaves when real inputs, real users, and real constraints start pushing against it.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           {project.keyDecisions.map((decision) => (
@@ -143,13 +143,13 @@ export default function ProjectCaseStudyContent({ project, accent, mobile }: { p
         </div>
 
         <div style={{ marginBottom: 24, padding: mobile ? "18px" : "20px 22px", borderRadius: 16, background: "color-mix(in srgb, var(--bg-card) 88%, transparent)", border: `1px solid color-mix(in srgb, ${accent} 30%, var(--border))` }}>
-          <p style={{ fontSize: "0.68rem", letterSpacing: "0.08em", textTransform: "uppercase", color: accent, margin: "0 0 10px" }}>Moment Of Insight</p>
+          <p style={{ fontSize: "0.68rem", letterSpacing: "0.08em", textTransform: "uppercase", color: accent, margin: "0 0 10px" }}>Design Turning Point</p>
           <h4 style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)", margin: "0 0 8px" }}>{project.inflectionPoint.title}</h4>
           <p style={{ fontSize: "0.86rem", lineHeight: 1.75, color: "var(--text-secondary)", margin: 0 }}>{project.inflectionPoint.body}</p>
         </div>
 
         <div>
-          <p style={{ ...sectionIntroStyle, color: "var(--text-muted)", marginBottom: 18 }}>System Capabilities</p>
+          <p style={{ ...sectionIntroStyle, color: "var(--text-muted)", marginBottom: 18 }}>Core Capabilities</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {project.features.map((feature, index) => (
               <motion.div
@@ -191,7 +191,7 @@ export default function ProjectCaseStudyContent({ project, accent, mobile }: { p
       <FadeSection sectionId="outcomes" style={{ marginBottom: 72 }}>
         <p style={{ ...sectionIntroStyle, color: accent, marginBottom: 18 }}>What Changed</p>
         <p style={{ fontSize: "0.92rem", lineHeight: 1.8, color: "var(--text-secondary)", margin: "0 0 20px" }}>
-          The important question is not just what got built. It is what the build now makes possible.
+          This is the practical shift the product creates once it moves from an idea into something people can actually use.
         </p>
         <div style={{ display: "grid", gridTemplateColumns: mobile ? "1fr" : "repeat(3, minmax(0, 1fr))", gap: 12 }}>
           {project.outcomes.map((outcome) => (
@@ -209,7 +209,7 @@ export default function ProjectCaseStudyContent({ project, accent, mobile }: { p
       <Divider />
 
       <FadeSection sectionId="proof" style={{ marginBottom: 72 }}>
-        <p style={{ ...sectionIntroStyle, color: accent, marginBottom: 18 }}>Why This Matters</p>
+        <p style={{ ...sectionIntroStyle, color: accent, marginBottom: 18 }}>Lasting Value</p>
         <div style={{ padding: mobile ? "22px 18px" : "28px", borderRadius: 18, background: "var(--bg-card)", border: `1px solid color-mix(in srgb, ${accent} 35%, var(--border))` }}>
           <p style={{ fontSize: "0.68rem", letterSpacing: "0.08em", textTransform: "uppercase", color: accent, margin: "0 0 10px" }}>Takeaway</p>
           <h3 style={{ fontSize: "clamp(1.25rem, 2vw, 1.7rem)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.25, margin: "0 0 14px", color: "var(--text-primary)" }}>
