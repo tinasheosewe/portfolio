@@ -33,7 +33,7 @@ export default function Image() {
         </div>
 
         <div style={{ fontSize: 28, color: "#7a7570", lineHeight: 1.5, maxWidth: 800 }}>
-          Software engineer building AI-powered products end to end.
+          Software engineer building AI-powered products end-to-end.
         </div>
 
         <div style={{ display: "flex", gap: 16, marginTop: 48 }}>

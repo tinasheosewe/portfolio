@@ -1089,7 +1089,7 @@ export default function Home() {
               {[
                 { num: "01", title: "Define the problem", desc: "Every engagement begins with clarity on the user need, business objective, and the constraint that matters most. Good execution depends on a precise starting point." },
                 { num: "02", title: "Design the system", desc: "I shape the product experience and technical architecture together so the implementation supports the product from the outset." },
-                { num: "03", title: "Build end to end", desc: "I work across backend, frontend, infrastructure, and AI workflows to deliver cohesive systems rather than disconnected layers." },
+                { num: "03", title: "Build end-to-end", desc: "I work across backend, frontend, infrastructure, and AI workflows to deliver cohesive systems rather than disconnected layers." },
                 { num: "04", title: "Ship and refine", desc: "Once a product is live, real usage provides the clearest signal. That is where refinement becomes disciplined rather than speculative." },
               ].map((step, i) => (
                 <motion.div key={step.num}
@@ -1156,7 +1156,7 @@ export default function Home() {
             <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ textAlign: "center", marginBottom: 52 }}>
               <p style={{ fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 16 }}>Contact</p>
               <h2 className="velocity-skew" style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 700, letterSpacing: "-0.025em", margin: "0 0 14px" }}>Building an AI product or data-heavy system?</h2>
-              <p style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>If you need help shaping the product, designing the architecture, or shipping the implementation end to end, feel free to reach out.</p>
+              <p style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>If you need help shaping the product, designing the architecture, or shipping the implementation end-to-end, feel free to reach out.</p>
             </motion.div>
 
             {sent ? (
