@@ -139,8 +139,8 @@ export const projects: Project[] = [
       "Reduced friction at the decision stage by translating intent once, then reusing structured constraints across every search step.",
       "Built a reusable agent pattern for domains where the real problem is resolving ambiguity before execution.",
     ],
-    proof: "This project demonstrates judgment around human-in-the-loop AI: knowing when the model should infer, when it should ask, and when structure matters more than fluent text.",
-    closingClaim: "Concierge proves I can design AI products that do real decision work under ambiguity, not just wrap an LLM around a chat interface.",
+    proof: "The work reflects judgment around human-in-the-loop AI: when the model should infer, when it should ask, and when structure matters more than fluent text.",
+    closingClaim: "AI products should do real decision work under ambiguity, not just wrap an LLM around a chat interface.",
   },
   {
     slug: "repolens",
@@ -245,8 +245,8 @@ export const projects: Project[] = [
       "Made architectural questions inspectable by connecting UI workflows, graph analysis, and grounded AI responses to the same evidence base.",
       "Positioned the product around engineering leverage rather than novelty, which is the difference between a demo and a tool engineers would actually return to.",
     ],
-    proof: "RepoLens shows I can package static analysis, product design, and AI assistance into one coherent system instead of treating them as separate projects.",
-    closingClaim: "This project proves I can turn a hard internal engineering workflow into an opinionated platform with real leverage, not just a clever technical prototype.",
+    proof: "Static analysis, product design, and AI assistance can live inside one coherent system rather than behaving like separate tools stitched together.",
+    closingClaim: "Hard internal engineering workflows can be turned into opinionated platforms with real leverage, not just clever technical prototypes.",
   },
   {
     slug: "apthunt",
@@ -350,8 +350,8 @@ export const projects: Project[] = [
       "Shifted the user experience from endless browsing to disciplined comparison, which is the actual value renters need.",
       "Created a scoring architecture that can absorb new signals without forcing a redesign of the product surface.",
     ],
-    proof: "AptHunt shows I can work with messy public data, productize it, and turn it into a system users can trust enough to make real decisions with.",
-    closingClaim: "This project proves I can build data-heavy products that transform noisy inputs into clear decisions without sacrificing speed or usability.",
+    proof: "Messy public data can be productized into a system users trust enough to make real decisions with.",
+    closingClaim: "Data-heavy products can turn noisy inputs into clear decisions without sacrificing speed or usability.",
   },
   {
     slug: "pantrychef",
@@ -450,8 +450,8 @@ export const projects: Project[] = [
       "Shifted the value proposition from recipe inspiration to practical dinner execution, which is much closer to the real job users need done.",
       "Created an app architecture that can grow into persistent pantry intelligence without breaking the core experience today.",
     ],
-    proof: "PantryChef shows I can design mobile AI experiences around real-world constraints instead of assuming ideal input, ideal attention, or ideal data.",
-    closingClaim: "This project proves I can build AI-assisted mobile products that stay useful in messy, everyday conditions rather than only in polished demos.",
+    proof: "Mobile AI experiences are stronger when they respect real-world constraints instead of assuming ideal input, ideal attention, or perfect data.",
+    closingClaim: "AI-assisted mobile products should stay useful in messy, everyday conditions, not just polished demos.",
   },
 ];
 

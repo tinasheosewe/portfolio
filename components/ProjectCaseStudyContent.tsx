@@ -211,7 +211,7 @@ export default function ProjectCaseStudyContent({ project, accent, mobile }: { p
       <FadeSection sectionId="proof" style={{ marginBottom: 72 }}>
         <p style={{ ...sectionIntroStyle, color: accent, marginBottom: 18 }}>Why This Matters</p>
         <div style={{ padding: mobile ? "22px 18px" : "28px", borderRadius: 18, background: "var(--bg-card)", border: `1px solid color-mix(in srgb, ${accent} 35%, var(--border))` }}>
-          <p style={{ fontSize: "0.68rem", letterSpacing: "0.08em", textTransform: "uppercase", color: accent, margin: "0 0 10px" }}>What this proves</p>
+          <p style={{ fontSize: "0.68rem", letterSpacing: "0.08em", textTransform: "uppercase", color: accent, margin: "0 0 10px" }}>Takeaway</p>
           <h3 style={{ fontSize: "clamp(1.25rem, 2vw, 1.7rem)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.25, margin: "0 0 14px", color: "var(--text-primary)" }}>
             {project.closingClaim}
           </h3>
