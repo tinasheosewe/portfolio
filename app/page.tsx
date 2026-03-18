@@ -819,7 +819,7 @@ export default function Home() {
               transition={{ delay: 0.78, duration: 0.7 }}
               style={{ fontSize: "clamp(0.95rem, 1.5vw, 1.15rem)", color: "var(--text-secondary)", lineHeight: 1.8, maxWidth: 540, margin: "0 0 36px" }}
             >
-              I build production-grade AI systems, data products, and mobile experiences that hold up beyond the prototype stage. By day, I work on production systems at Goldman Sachs. Independently, I take products from messy idea to shipped, usable software.
+              I build AI systems, data products, and mobile software meant to survive real use. By day, I work on production systems at Goldman Sachs. Independently, I take products from concept through launch.
             </motion.p>
 
             <motion.div
@@ -834,7 +834,7 @@ export default function Home() {
               </MagneticButton>
               <MagneticButton onClick={() => navigateToSection("contact")}
                 style={{ padding: "13px 24px", borderRadius: 100, border: "1px solid var(--border-mid)", color: "var(--text-secondary)", fontSize: "0.85rem", textDecoration: "none", background: "none" }}>
-                Hire me for AI systems
+                Discuss a project
               </MagneticButton>
               <button
                 onClick={() => (window as unknown as { __openCommandPalette?: () => void }).__openCommandPalette?.()}
@@ -897,7 +897,7 @@ export default function Home() {
               <h2 className="velocity-skew" style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 700, letterSpacing: "-0.02em", margin: 0 }}>Case studies.</h2>
             </div>
             <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", maxWidth: 360, lineHeight: 1.7 }}>
-              Work that shows how I diagnose messy problems, make technical tradeoffs, and turn them into systems that are actually usable.
+              Work centered on difficult product constraints, technical tradeoffs, and the systems that came out of them.
             </p>
           </motion.div>
 
@@ -1026,7 +1026,7 @@ export default function Home() {
         <section style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", background: "var(--bg-card)" }}>
           <div style={{ maxWidth: 1200, margin: "0 auto", padding: mobile ? "40px 20px" : "60px 40px", display: "grid", gridTemplateColumns: mobile ? "repeat(2, 1fr)" : "repeat(4, 1fr)", gap: 0 }}>
             {[
-              { headline: "Production", sub: "Real systems, not portfolio demos" },
+              { headline: "Production", sub: "Production experience" },
               { headline: "AI-native", sub: "LLMs, retrieval, agents, orchestration" },
               { headline: "End-to-end", sub: "Product, backend, frontend, mobile" },
               { headline: "4+ years", sub: "Professional engineering experience" },
@@ -1127,7 +1127,7 @@ export default function Home() {
             <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ textAlign: "center", marginBottom: 52 }}>
               <p style={{ fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 16 }}>Contact</p>
               <h2 className="velocity-skew" style={{ fontSize: "clamp(28px, 4vw, 52px)", fontWeight: 700, letterSpacing: "-0.025em", margin: "0 0 14px" }}>Building an AI product or data-heavy system?</h2>
-              <p style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>If you need someone who can shape the product, design the architecture, and ship the implementation end to end, this is the right conversation.</p>
+              <p style={{ color: "var(--text-secondary)", lineHeight: 1.7 }}>If you need help shaping the product, designing the architecture, or shipping the implementation end to end, feel free to reach out.</p>
             </motion.div>
 
             {sent ? (
@@ -1183,7 +1183,7 @@ export default function Home() {
               style={{ marginBottom: mobile ? 40 : 56 }}
             >
               <h3 style={{ fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.15, margin: 0 }}>
-                Need someone who can turn<br />a hard product problem into a real system<span style={{ color: "var(--accent)" }}>?</span>
+                From product complexity<br />to working system<span style={{ color: "var(--accent)" }}>.</span>
               </h3>
             </motion.div>
 
