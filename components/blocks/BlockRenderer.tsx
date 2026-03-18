@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Block } from "@/lib/block-types";
-import { projects } from "@/lib/projects";
+import { getProjectStatusColor, projects } from "@/lib/projects";
 
 const MermaidDiagram = dynamic(() => import("./MermaidDiagram"), { ssr: false });
 
@@ -135,11 +135,11 @@ function ProjectCardBlock({ slug, emphasis }: { slug: string; emphasis: string }
             fontSize: "0.6rem",
             letterSpacing: "0.08em",
             textTransform: "uppercase",
-            color: project.status === "live" ? "var(--status-live)" : "var(--status-ios)",
+            color: getProjectStatusColor(project.status),
             whiteSpace: "nowrap",
             padding: "3px 8px",
             borderRadius: 100,
-            border: `1px solid ${project.status === "live" ? "var(--status-live)" : "var(--status-ios)"}`,
+            border: `1px solid ${getProjectStatusColor(project.status)}`,
             opacity: 0.8,
           }}
         >

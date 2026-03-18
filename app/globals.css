@@ -24,6 +24,7 @@
   --project-green: #4ade80;
   --status-live: #4ade80;
   --status-ios: #a78bfa;
+  --status-offline: #f59e0b;
 }
 
 /* ── Light theme ──────────────────────────────────────────────────── */
@@ -51,6 +52,7 @@
   --project-green: #15803d;
   --status-live: #15803d;
   --status-ios: #6d28d9;
+  --status-offline: #b45309;
 }
 [data-theme="light"] .grain::after { opacity: 0.022; }
 [data-theme="light"] ::-webkit-scrollbar-track { background: var(--bg); }

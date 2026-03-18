@@ -1,3 +1,5 @@
+export type ProjectStatus = "live" | "ios" | "coming-soon" | "offline";
+
 export interface Project {
   slug: string;
   title: string;
@@ -8,8 +10,9 @@ export interface Project {
   scale: string;
   impact: string;
   liveUrl?: string;
-  status: "live" | "ios" | "coming-soon";
+  status: ProjectStatus;
   statusLabel: string;
+  availabilityNote?: string;
   tags: string[];
   stats: { label: string; value: string }[];
   heroGradient: string;
@@ -38,6 +41,19 @@ export interface SecondaryProject {
   description: string;
   tags: string[];
   accent: string;
+}
+
+export function getProjectStatusColor(status: ProjectStatus) {
+  switch (status) {
+    case "live":
+      return "var(--status-live)";
+    case "ios":
+      return "var(--status-ios)";
+    case "offline":
+      return "var(--status-offline)";
+    default:
+      return "var(--accent)";
+  }
 }
 
 export const projects: Project[] = [
@@ -258,9 +274,10 @@ export const projects: Project[] = [
     audience: "NYC renters trying to judge listings with more rigor than marketplace filters allow",
     scale: "15 scoring dimensions, citywide public datasets, and neighborhood intelligence at roughly 153 meter precision",
     impact: "Replaces ad-driven browsing with a ranking system that helps renters eliminate weak options faster and compare tradeoffs more clearly",
-    liveUrl: "https://apthunt-web.onrender.com/",
-    status: "live",
-    statusLabel: "Live",
+    status: "coming-soon",
+    statusLabel: "In Progress",
+    availabilityNote:
+      "The public build is paused while I finish the remaining product work. This case study focuses on the ranking engine, data model, and interaction design that are already built.",
     tags: ["FastAPI", "Next.js 16", "React 19", "Python", "SQLite", "Geospatial", "NYC Open Data"],
     stats: [
       { label: "Quality dimensions per listing", value: "15" },

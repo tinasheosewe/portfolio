@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, AnimatePresence, useScroll, useTransform, useInView } from "framer-motion";
 import { ArrowUpRight, ArrowLeft, ExternalLink, Linkedin, Github } from "lucide-react";
-import { projects, secondaryProjects } from "@/lib/projects";
+import { getProjectStatusColor, projects, secondaryProjects } from "@/lib/projects";
 import type { Project } from "@/lib/projects";
 import MagneticButton from "@/components/MagneticButton";
 import ProjectCaseStudyContent from "@/components/ProjectCaseStudyContent";
@@ -308,7 +308,7 @@ function ProjectRow({ project, index, onSelect, mobile }: { project: typeof proj
           )}
           <span style={{
             fontSize: "0.65rem", letterSpacing: "0.07em", textTransform: "uppercase",
-            color: project.status === "live" ? "var(--status-live)" : project.status === "ios" ? "var(--status-ios)" : "var(--accent)",
+            color: getProjectStatusColor(project.status),
           }}>
             {project.statusLabel}
           </span>
@@ -494,6 +494,19 @@ function CaseStudyOverlay({ project, onClose, onSelectProject, mobile }: { proje
               )}
             </div>
           </FadeUp>
+
+          {project.availabilityNote && (
+            <FadeUp delay={0.32} style={{ marginTop: 20, maxWidth: 720 }}>
+              <div style={{ padding: mobile ? "14px 16px" : "16px 18px", borderRadius: 16, background: "var(--bg-card)", border: `1px solid color-mix(in srgb, ${accent} 32%, var(--border))` }}>
+                <p style={{ fontSize: "0.66rem", letterSpacing: "0.08em", textTransform: "uppercase", color: getProjectStatusColor(project.status), margin: "0 0 8px" }}>
+                  {project.statusLabel}
+                </p>
+                <p style={{ fontSize: "0.86rem", lineHeight: 1.75, color: "var(--text-secondary)", margin: 0 }}>
+                  {project.availabilityNote}
+                </p>
+              </div>
+            </FadeUp>
+          )}
         </div>
       </section>
 
@@ -522,6 +535,22 @@ function CaseStudyOverlay({ project, onClose, onSelectProject, mobile }: { proje
               style={{ padding: "13px 26px", borderRadius: 100, background: accent, color: "var(--btn-face)", fontWeight: 700, fontSize: "0.85rem", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
               Open live demo <ArrowUpRight size={14} />
             </MagneticButton>
+          )}
+          {!project.liveUrl && project.availabilityNote && (
+            <div
+              style={{
+                padding: "13px 18px",
+                borderRadius: 100,
+                border: `1px solid ${getProjectStatusColor(project.status)}`,
+                color: getProjectStatusColor(project.status),
+                fontWeight: 700,
+                fontSize: "0.78rem",
+                letterSpacing: "0.04em",
+                textTransform: "uppercase",
+              }}
+            >
+              {project.statusLabel}
+            </div>
           )}
           <MagneticButton onClick={onClose}
             style={{ padding: "13px 26px", borderRadius: 100, border: "1px solid var(--border-mid)", background: "none", color: "var(--text-secondary)", fontSize: "0.85rem", display: "inline-flex", alignItems: "center", gap: 6 }}>
