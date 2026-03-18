@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
@@ -63,7 +64,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             gtag('config', '${googleAnalyticsId}', { send_page_view: false });
           `}
         </Script>
-        <GoogleAnalyticsPageTracker measurementId={googleAnalyticsId} />
+        <Suspense fallback={null}>
+          <GoogleAnalyticsPageTracker measurementId={googleAnalyticsId} />
+        </Suspense>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify({
