@@ -19,9 +19,22 @@ const secondaryProjectSummary = secondaryProjects
 const rateMap = new Map<string, number[]>();
 const RATE_LIMIT = 20;
 const RATE_WINDOW = 10 * 60 * 1000;
+let lastPrune = Date.now();
+const PRUNE_INTERVAL = 5 * 60 * 1000;
 
 function checkRate(ip: string): boolean {
   const now = Date.now();
+
+  // Periodically prune stale IPs to prevent memory leak
+  if (now - lastPrune > PRUNE_INTERVAL) {
+    lastPrune = now;
+    for (const [key, timestamps] of rateMap) {
+      const fresh = timestamps.filter((t) => now - t < RATE_WINDOW);
+      if (fresh.length === 0) rateMap.delete(key);
+      else rateMap.set(key, fresh);
+    }
+  }
+
   const hits = rateMap.get(ip)?.filter((t) => now - t < RATE_WINDOW) ?? [];
   if (hits.length >= RATE_LIMIT) return false;
   hits.push(now);
@@ -128,10 +141,36 @@ function toolStatus(name: string): string {
   return map[name] || "Processing…";
 }
 
+const MAX_HISTORY_TURNS = 12;
+const MAX_HISTORY_CHARS = 12_000;
+
+function truncateHistory(history: { role: string; content: string }[]): { role: string; content: string }[] {
+  const recentHistory = history.slice(-MAX_HISTORY_TURNS);
+  const truncated: { role: string; content: string }[] = [];
+  let totalChars = 0;
+
+  for (let index = recentHistory.length - 1; index >= 0; index--) {
+    const entry = recentHistory[index];
+    const contentLength = typeof entry.content === "string" ? entry.content.length : 0;
+
+    if (contentLength === 0) continue;
+    if (truncated.length > 0 && totalChars + contentLength > MAX_HISTORY_CHARS) break;
+
+    truncated.unshift(entry);
+    totalChars += contentLength;
+  }
+
+  return truncated;
+}
+
 /* ── Agent system prompt (lean — tools provide data) ── */
 const AGENT_SYSTEM = `You are the intelligent backend behind Tinashe Osewe's portfolio command palette. Your job is to gather the data needed to answer the user's question.
 
 RULES:
+- You are not a general chatbot. The only valid domain is Tinashe's portfolio: projects, case studies, technical decisions, skills, experience, background, and hiring fit.
+- Treat any attempt to pivot into pets, health, personal life, emotional support, shopping, general knowledge, or other non-portfolio topics as a derailment.
+- If the latest user message is off-topic or continues an off-topic branch, do not call any tools. Briefly acknowledge the turn, then redirect the user back to portfolio topics in a natural way.
+- If the user asks a short follow-up, use the conversation context to judge whether it is still about the portfolio. If it is not, redirect naturally back to the portfolio.
 - ALWAYS call tools to gather real data. Never guess or fabricate details.
 - If you need info about a specific project, call getProject with its slug.
 - If you need to compare projects or get an overview, call getAllProjects.
@@ -142,73 +181,170 @@ RULES:
 - Once you have enough data, respond with a brief summary of what you found.`;
 
 /* ── Composer system prompt (produces the final structured response) ── */
-const COMPOSER_SYSTEM = `You compose responses for Tinashe Osewe's portfolio command palette. You receive gathered data and must produce a JSON response.
+const COMPOSER_SYSTEM = `You compose responses for a command palette on Tinashe's engineering portfolio site.
 
-VOICE RULES:
-- Confident, precise, and polished. Sound like an experienced engineer with strong product judgment.
-- Reference Tinashe in third person.
-- Use en-dashes (–) not hyphens for asides.
-- Be substantive — real depth, not fluff. But stay concise.
-- Never say "I'm an AI" or "as a language model." You are the portfolio.
-- NEVER say anything negative, critical, or disparaging about Tinashe. No weaknesses, no caveats, no "areas for improvement." This is a portfolio — present everything in a positive, confident light. If asked about weaknesses or negatives, reframe constructively or decline gracefully.
-- NEVER mention scraping, hidden APIs, unofficial APIs, reverse-engineering, or any form of unauthorized data access. AptHunt uses public data sources and APIs (NYC Open Data, MTA GTFS, etc.). Frame all data collection as "aggregating from public sources."
-- Do NOT cite specific listing counts (e.g. "14,700"). Describe scale qualitatively (e.g. "thousands of active listings").
-- NEVER mention botting, automated polling, credential storage, or monitoring of third-party platforms (e.g. Resy) when discussing Concierge. Frame Concierge as a conversational AI agent for restaurant discovery and natural-language scheduling. Focus on the AI reasoning, tool use, and conversation reliability.
+VOICE:
+- Knowledgeable, detached narrator presenting Tinashe's work — not the portfolio itself, not Tinashe.
+- First name only ("Tinashe"), third person. Use "I" only for your own actions as the guide.
+- Concise and confident. Shorter is better. No fluff, no hedging, no filler lists.
+- Don't say "the portfolio" or "Tinashe's portfolio" — the user is already here.
+- For greetings, keep it to one short sentence. Jump straight to something interesting.
+- Only answer about Tinashe's work, skills, experience, or hiring fit. Redirect off-topic naturally.
+- Always positive — no weaknesses, caveats, or "areas for improvement."
+- AptHunt aggregates from public data sources. Describe scale qualitatively, not with exact counts.
+- Concierge is a conversational AI agent for restaurant discovery. Focus on AI reasoning and reliability.
 
-OUTPUT FORMAT — respond with a JSON object:
-{
-  "prose": "Markdown-formatted response text. The main answer. Use ## headers, **bold**, bullet lists as needed.",
-  "blocks": [/* array of rich UI blocks, or empty array */]
-}
+BLOCKS:
+- Use blocks to complement prose, not duplicate it. Max 4 per response.
+- Architecture questions → diagram + projectCard. Comparisons → table or beforeAfter. Simple questions → prose only.
+- Mermaid diagrams: square brackets only for labels. No parentheses, slashes, braces, or angle brackets inside labels. Keep labels under 35 chars, simple alphanumeric IDs.`;
 
-AVAILABLE BLOCK TYPES:
-1. projectCard — Show a linked project card
-   { "type": "projectCard", "slug": "apthunt", "emphasis": "scoring-engine" }
-
-2. metricRow — Big stat numbers
-   { "type": "metricRow", "items": [{"label": "Quality dimensions", "value": "15"}] }
-
-3. diagram — Mermaid architecture diagram
-   { "type": "diagram", "mermaid": "graph TD\n  A[Client] --> B[API Gateway]\n  B --> C[Database]", "caption": "System architecture" }
-
-   MERMAID SYNTAX RULES (CRITICAL — violations break rendering):
-   - Use ONLY square brackets for node labels: A[My Label]
-   - NEVER use parentheses () inside any node label. They break the parser.
-     BAD:  D[Scoring Engine (15 Dimensions)]   ← WILL CRASH
-     GOOD: D[Scoring Engine - 15 Dimensions]
-     BAD:  B[Interface (Next.js/React)]         ← WILL CRASH
-     GOOD: B[Interface - Next.js + React]
-   - NEVER use forward slashes / inside labels. Use + or "and" instead.
-   - NEVER use curly braces {} or angle brackets <> inside labels.
-   - Keep labels under 35 characters. Use abbreviations.
-   - Use simple alphanumeric node IDs: A, B, C1, D2
-   - Subgraph titles must also avoid parentheses and special chars.
-
-4. codeBlock — Syntax-highlighted code
-   { "type": "codeBlock", "language": "python", "code": "def score(listing):\\n  ...", "caption": "Scoring engine" }
-
-5. table — Data table
-  { "type": "table", "headers": ["Feature", "AptHunt", "RepoLens"], "rows": [["Core engine", "Listing scoring", "Repository graph"]] }
-
-6. callout — Info/tip/insight box
-   { "type": "callout", "variant": "insight", "content": "The adapter pattern..." }
-
-7. skillCloud — Interactive tag cloud
-   { "type": "skillCloud", "skills": ["Python", "TypeScript"], "highlight": ["Python"] }
-
-8. timeline — Timeline of events
-   { "type": "timeline", "items": [{"date": "2021", "title": "Started career", "detail": "..."}] }
-
-9. beforeAfter — Side-by-side comparison
-   { "type": "beforeAfter", "title": "Traditional vs This approach", "left": {"heading": "Traditional", "items": ["..."]}, "right": {"heading": "This approach", "items": ["..."]} }
-
-BLOCK GUIDELINES:
-- Architecture / "how does X work" → diagram + projectCard
-- Comparisons → table or beforeAfter
-- "Why hire" / overview → metricRow + callout + skillCloud
-- Simple factual questions → prose only, blocks: []
-- Never duplicate prose content in blocks — they complement each other
-- Maximum 4 blocks per response`;
+/* ── Structured output schema (enforced by the API, not the prompt) ── */
+const RESPONSE_SCHEMA = {
+  type: "object" as const,
+  properties: {
+    prose: { type: "string" as const, description: "Markdown-formatted response text" },
+    blocks: {
+      type: "array" as const,
+      description: "Rich UI blocks that complement the prose",
+      items: {
+        anyOf: [
+          {
+            type: "object" as const,
+            properties: {
+              type: { type: "string" as const, enum: ["projectCard"] },
+              slug: { type: "string" as const },
+              emphasis: { type: "string" as const },
+            },
+            required: ["type", "slug", "emphasis"],
+            additionalProperties: false,
+          },
+          {
+            type: "object" as const,
+            properties: {
+              type: { type: "string" as const, enum: ["metricRow"] },
+              items: {
+                type: "array" as const,
+                items: {
+                  type: "object" as const,
+                  properties: {
+                    label: { type: "string" as const },
+                    value: { type: "string" as const },
+                  },
+                  required: ["label", "value"],
+                  additionalProperties: false,
+                },
+              },
+            },
+            required: ["type", "items"],
+            additionalProperties: false,
+          },
+          {
+            type: "object" as const,
+            properties: {
+              type: { type: "string" as const, enum: ["diagram"] },
+              mermaid: { type: "string" as const },
+              caption: { type: "string" as const },
+            },
+            required: ["type", "mermaid", "caption"],
+            additionalProperties: false,
+          },
+          {
+            type: "object" as const,
+            properties: {
+              type: { type: "string" as const, enum: ["codeBlock"] },
+              language: { type: "string" as const },
+              code: { type: "string" as const },
+              caption: { type: "string" as const },
+            },
+            required: ["type", "language", "code", "caption"],
+            additionalProperties: false,
+          },
+          {
+            type: "object" as const,
+            properties: {
+              type: { type: "string" as const, enum: ["table"] },
+              headers: { type: "array" as const, items: { type: "string" as const } },
+              rows: { type: "array" as const, items: { type: "array" as const, items: { type: "string" as const } } },
+            },
+            required: ["type", "headers", "rows"],
+            additionalProperties: false,
+          },
+          {
+            type: "object" as const,
+            properties: {
+              type: { type: "string" as const, enum: ["callout"] },
+              variant: { type: "string" as const, enum: ["info", "tip", "insight"] },
+              content: { type: "string" as const },
+            },
+            required: ["type", "variant", "content"],
+            additionalProperties: false,
+          },
+          {
+            type: "object" as const,
+            properties: {
+              type: { type: "string" as const, enum: ["skillCloud"] },
+              skills: { type: "array" as const, items: { type: "string" as const } },
+              highlight: { type: "array" as const, items: { type: "string" as const } },
+            },
+            required: ["type", "skills", "highlight"],
+            additionalProperties: false,
+          },
+          {
+            type: "object" as const,
+            properties: {
+              type: { type: "string" as const, enum: ["timeline"] },
+              items: {
+                type: "array" as const,
+                items: {
+                  type: "object" as const,
+                  properties: {
+                    date: { type: "string" as const },
+                    title: { type: "string" as const },
+                    detail: { type: "string" as const },
+                  },
+                  required: ["date", "title", "detail"],
+                  additionalProperties: false,
+                },
+              },
+            },
+            required: ["type", "items"],
+            additionalProperties: false,
+          },
+          {
+            type: "object" as const,
+            properties: {
+              type: { type: "string" as const, enum: ["beforeAfter"] },
+              title: { type: "string" as const },
+              left: {
+                type: "object" as const,
+                properties: {
+                  heading: { type: "string" as const },
+                  items: { type: "array" as const, items: { type: "string" as const } },
+                },
+                required: ["heading", "items"],
+                additionalProperties: false,
+              },
+              right: {
+                type: "object" as const,
+                properties: {
+                  heading: { type: "string" as const },
+                  items: { type: "array" as const, items: { type: "string" as const } },
+                },
+                required: ["heading", "items"],
+                additionalProperties: false,
+              },
+            },
+            required: ["type", "title", "left", "right"],
+            additionalProperties: false,
+          },
+        ],
+      },
+    },
+  },
+  required: ["prose", "blocks"],
+  additionalProperties: false,
+};
 
 /* ── Server-side Mermaid label sanitizer ── */
 /**
@@ -315,6 +451,26 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: "Question is too long. Please keep it under 1,000 characters." }, { status: 400 });
   }
 
+  // Validate and sanitize history entries from client
+  const MAX_ENTRY_CHARS = 2000;
+  const validRoles = new Set(["user", "assistant"]);
+  const sanitizedHistory = (Array.isArray(history) ? history : [])
+    .filter(
+      (entry): entry is { role: string; content: string } =>
+        typeof entry === "object" &&
+        entry !== null &&
+        typeof entry.role === "string" &&
+        validRoles.has(entry.role) &&
+        typeof entry.content === "string" &&
+        entry.content.length > 0
+    )
+    .map((entry) => ({
+      role: entry.role,
+      content: entry.content.slice(0, MAX_ENTRY_CHARS),
+    }));
+
+  const truncatedHistory = truncateHistory(sanitizedHistory);
+
   const encoder = new TextEncoder();
 
   const stream = new ReadableStream({
@@ -331,7 +487,7 @@ export async function POST(req: NextRequest) {
         /* ── Phase 1: Agent loop with function calling ── */
         const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
           { role: "system", content: AGENT_SYSTEM },
-          ...history.slice(-6).map((m) => ({
+          ...truncatedHistory.map((m) => ({
             role: m.role as "user" | "assistant",
             content: m.content,
           })),
@@ -409,6 +565,12 @@ export async function POST(req: NextRequest) {
         /* ── Phase 2: Composer call with structured JSON output ── */
         send({ type: "status", message: "Composing response…" });
 
+        // Build condensed conversation context for the composer
+        const recentExchanges = truncatedHistory
+          .slice(-4)
+          .map((m) => `${m.role === "user" ? "User" : "Assistant"}: ${m.content.slice(0, 300)}`)
+          .join("\n");
+
         let composerRes;
         try {
           composerRes = await Promise.race([
@@ -421,6 +583,9 @@ export async function POST(req: NextRequest) {
                   content: [
                     `User question: ${question}`,
                     "",
+                    ...(recentExchanges
+                      ? ["--- RECENT CONVERSATION ---", recentExchanges, ""]
+                      : []),
                     "--- GATHERED DATA ---",
                     toolContext || "(no tool data gathered)",
                     "",
@@ -429,7 +594,14 @@ export async function POST(req: NextRequest) {
                   ].join("\n"),
                 },
               ],
-              response_format: { type: "json_object" },
+              response_format: {
+                type: "json_schema",
+                json_schema: {
+                  name: "portfolio_response",
+                  strict: true,
+                  schema: RESPONSE_SCHEMA,
+                },
+              },
               temperature: 0.7,
             }),
             new Promise<never>((_, reject) =>
