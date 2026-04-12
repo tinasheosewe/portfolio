@@ -5,7 +5,7 @@ import { projects, secondaryProjects, type Project, type SecondaryProject } from
 const experience = {
   current: {
     company: "Goldman Sachs",
-    role: "Associate, Asset Management Technology",
+    role: "Quantitative Strategist, Asset Management Technology",
     previousRole: "Asset Management Technology Intern (2021)",
     duration: "2021 – Present (intern 2021, full-time since 2022). Over 4 years at the firm.",
     highlights: [
