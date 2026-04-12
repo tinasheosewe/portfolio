@@ -598,7 +598,7 @@ export default function Home() {
   const [formError, setFormError] = useState("");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const mobile = useIsMobile();
-  const words = ["Software", "engineer.", "Intelligent", "systems.", "Delivered."];
+  const words = ["AI", "engineer.", "Intelligent", "systems.", "Delivered."];
   const currentSectionRef = useRef<SectionId>("hero");
   const applyingPopStateRef = useRef(false);
   const historyScrollUnlockRef = useRef<number | null>(null);
@@ -1127,7 +1127,7 @@ export default function Home() {
             <div>
               <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.15 }}>
                 {[
-                  { label: "Languages", value: "Python · TypeScript · JavaScript · Swift · Java · C++ · C · SQL · Dart · MATLAB" },
+                  { label: "Languages", value: "Python · TypeScript · JavaScript · SQL · Swift" },
                   { label: "Frameworks", value: "FastAPI · Next.js · React · Angular · Flask · Django · NestJS · SwiftUI · LangChain · Flutter" },
                   { label: "AI / ML", value: "GPT · Claude · Gemini · RAG · Prompt Engineering · Embeddings · LangGraph · Guardrails" },
                   { label: "Data", value: "PostgreSQL · MongoDB · SQLite · Cloud Firestore · SQLAlchemy · Neo4j" },

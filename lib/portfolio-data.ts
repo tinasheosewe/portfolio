@@ -5,17 +5,18 @@ import { projects, secondaryProjects, type Project, type SecondaryProject } from
 const experience = {
   current: {
     company: "Goldman Sachs",
-    role: "Asset Management Technology Strategist",
+    role: "Associate, Asset Management Technology",
     previousRole: "Asset Management Technology Intern (2021)",
     duration: "2021 – Present (intern 2021, full-time since 2022). Over 4 years at the firm.",
     highlights: [
-      "Enterprise generative AI platform development",
-      "Multi-LLM pipeline integration and orchestration",
-      "High-performance caching and data infrastructure",
-      "AI guardrails, evaluation pipelines, and production reliability",
-      "Legacy-to-modern architecture migrations at global scale",
-      "Full-stack development across internal financial platforms",
-      "Cross-team AI adoption and technical leadership",
+      "Primary applied AI engineer in a ~100-person organization; leads 4 junior engineers across ideation, planning, implementation, and iterative review",
+      "Built a natural-language interface for a financial analysis platform used by 400 global users — ~400 analyses, ~8,000 parameters, ~2,000 portfolios; results in ~5 seconds; presented to the Goldman Sachs CIO",
+      "Designed a two-stage inference pipeline for intent resolution and constrained parameter selection, improving execution accuracy across a large and complex analysis space",
+      "Built semantic search over platform documentation with an evaluation pipeline achieving >90% accuracy on 100 benchmark queries",
+      "Built a trade summary generation tool eliminating $3K/report in vendor costs",
+      "Designed and built a ReAct agent for enterprise document retrieval across tens of thousands of SharePoint and OneDrive files",
+      "Built and owns code-assistance tooling for Goldman's proprietary Slang IDE",
+      "Seeded the initial AI tool that helped drive investment in GSAM's division-wide LLM orchestration platform; contributes to platform architecture",
     ],
   },
   education: {
@@ -34,7 +35,7 @@ const experience = {
 
 /* ── Skills organised by category ── */
 const skills = {
-  languages: ["Python", "TypeScript", "JavaScript", "SQL", "Swift", "Java", "C++", "C", "Dart", "MATLAB"],
+  languages: ["Python", "TypeScript", "JavaScript", "SQL", "Swift"],
   frontend: ["React 19", "Next.js 16", "Angular", "SwiftUI", "Flutter", "Tailwind CSS 4", "Framer Motion", "Zustand"],
   backend: ["FastAPI", "Node.js", "NestJS", "Flask", "Django", "Uvicorn", "SQLAlchemy"],
   ai_ml: [
