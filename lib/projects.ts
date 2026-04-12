@@ -159,6 +159,109 @@ export const projects: Project[] = [
     closingClaim: "Ambiguity here is not a data quality problem. It is a conversation design problem.",
   },
   {
+    slug: "persona",
+    title: "Persona",
+    tagline: "A memory architecture that gives AI agents a coherent, persistent sense of who they are talking to.",
+    description:
+      "Persona replaces stateless prompting with a structured memory layer — typed graph models for episodic memory, behavioral rules for consistency, and LLM-guided traversal for context retrieval.",
+    category: "AI memory system",
+    audience: "Developers building AI agents that need context, personality, and behavioral consistency across sessions",
+    scale: "Dual-store architecture across Neo4j and PostgreSQL with LLM-guided retrieval over typed graph models",
+    impact: "Turns a stateless language model into an agent that accumulates context, respects behavioral rules, and reasons about its own history",
+    status: "coming-soon",
+    statusLabel: "In Progress",
+    availabilityNote:
+      "The hosted version is temporarily offline. This case study covers the memory architecture, graph design, and retrieval system that are already built.",
+    tags: ["FastAPI", "Neo4j", "PostgreSQL", "ChromaDB", "RAG", "Knowledge Graph", "Python"],
+    stats: [
+      { label: "Memory stores", value: "3 (graph, relational, vector)" },
+      { label: "Memory types", value: "Episodic + semantic + behavioral" },
+      { label: "Retrieval method", value: "LLM-guided graph traversal" },
+      { label: "Architecture", value: "Dual-store (Neo4j + PostgreSQL)" },
+    ],
+    heroGradient: "from-violet-500/20 via-transparent to-transparent",
+    overview:
+      "Most AI agents forget everything the moment a session ends. Persona solves this with a structured memory layer built from typed graph models, behavioral rules, and LLM-guided traversal. Instead of stuffing context into a prompt, Persona retrieves what is actually relevant — episodic events, semantic facts, and behavioral constraints — and surfaces it in a form the model can reason over.",
+    problem:
+      "Language models are stateless by default. Giving an agent a long system prompt or document dump solves the immediate context problem but does not scale: it is expensive, imprecise, and does not capture how memory actually works. A useful agent needs to know what happened, what it learned, and how it should behave — all retrieved selectively, not injected wholesale.",
+    tensionPoints: [
+      "Prompt-stuffing adds context irrespective of relevance, inflating token cost and degrading reasoning quality.",
+      "Flat key-value stores can record facts but cannot represent the relationships and temporal structure that make memory useful.",
+      "Behavioral consistency requires rules that persist and constrain generation — not just facts about what was said.",
+    ],
+    resultSummary: [
+      { label: "What it is", value: "A persistent memory layer for AI agents using typed graph models" },
+      { label: "Who it helps", value: "Developers building agents that need context and consistency across sessions" },
+      { label: "How it works", value: "LLM-guided traversal over episodic, semantic, and behavioral memory stores" },
+      { label: "Why it matters", value: "Turns stateless inference into accumulating, relationship-aware reasoning" },
+    ],
+    keyDecisions: [
+      {
+        title: "Modeled memory as a typed graph instead of a flat store",
+        rationale: "Episodes, entities, facts, and rules are different things with different relationships to each other. A flat store can hold them individually but cannot capture how they connect. A typed graph lets the retrieval layer ask structural questions: what happened near this event, what rules apply to this user, what facts were established in this context.",
+        tradeoff: "More schema design upfront, but the retrieval system becomes far more expressive and precise.",
+      },
+      {
+        title: "Used LLM-guided traversal instead of pure vector search",
+        rationale: "Vector search retrieves by semantic similarity, which works well for facts but poorly for reasoning over temporal sequences or behavioral constraints. LLM-guided traversal lets the model decide which graph paths to explore based on the current query — it can follow causal chains, inspect prior episodes, and pull behavioral rules in the same pass.",
+        tradeoff: "More complex retrieval logic, but the agent can answer questions like 'what did I decide last time this came up' rather than just 'what is similar to this sentence'.",
+      },
+      {
+        title: "Separated behavioral rules from episodic and semantic memory",
+        rationale: "Rules govern how the agent behaves regardless of context. Mixing them with episodic records would have made retrieval noisy and made it harder to enforce constraints reliably. Keeping them in a separate typed layer meant they could be applied deterministically before the model was ever prompted.",
+        tradeoff: "More memory types to manage, but much cleaner separation between what the agent knows and how it is supposed to act.",
+      },
+    ],
+    architecture: {
+      title: "Capture, structure, retrieve",
+      description: "Persona processes each interaction into a structured memory event, stores it across the appropriate memory layers, then retrieves relevant context at query time via LLM-guided graph traversal.",
+      diagram: "flowchart LR\n    A[Conversation input] --> B[Memory extraction]\n    B --> C[Episode nodes — Neo4j]\n    B --> D[Semantic facts — PostgreSQL]\n    B --> E[Behavioral rules — Neo4j]\n    B --> F[Vector index — ChromaDB]\n    G[Query] --> H[LLM-guided traversal]\n    C --> H\n    D --> H\n    E --> H\n    F --> H\n    H --> I[Structured context window]\n    I --> J[Agent response]",
+      caption: "Retrieval pulls from graph, relational, and vector stores in a single LLM-guided pass, assembling context that is relevant, structured, and constrained by behavioral rules.",
+    },
+    inflectionPoint: {
+      title: "The architecture clicked once retrieval became a reasoning step, not a lookup",
+      body: "Early versions treated retrieval as a search problem: find the most similar memory, inject it. That worked for simple recall but failed when the agent needed to reason about sequence, causality, or behavioral constraints. Replacing lookup with LLM-guided graph traversal meant the agent could follow relationships instead of just matching embeddings — and behavioral rules became enforceable because they lived at the graph layer, not inside a prompt.",
+    },
+    features: [
+      {
+        title: "Typed episodic memory",
+        body: "Every interaction is stored as a typed episode node with temporal markers, participants, and links to related events and entities. The agent can reconstruct sequences, surface prior decisions, and reason about how a situation has evolved over time.",
+      },
+      {
+        title: "Semantic fact layer",
+        body: "Persistent facts about users, preferences, and world state live in a relational layer with explicit provenance. The agent knows not just what a fact is but when it was established and where it came from.",
+      },
+      {
+        title: "Behavioral rules engine",
+        body: "Constraints on agent behavior — tone, boundaries, escalation rules, user-specific preferences — are stored as typed rule nodes in the graph and applied before generation. Rules are not re-stated in every prompt; they are retrieved and enforced at the architecture level.",
+      },
+      {
+        title: "LLM-guided graph traversal",
+        body: "At query time, the model receives a summary of available memory paths and decides which to explore. This lets retrieval follow causal chains, inspect relevant episodes, and pull behavioral constraints in a single structured pass rather than relying on static embedding similarity alone.",
+      },
+      {
+        title: "Dual-store persistence",
+        body: "Neo4j holds the relational graph of episodes, entities, and rules. PostgreSQL holds structured semantic facts. ChromaDB handles vector similarity for fast initial candidate retrieval. Each store does the job it is best suited for.",
+      },
+    ],
+    techStack: [
+      { category: "Backend", items: ["FastAPI", "Python", "Pydantic"] },
+      { category: "Graph Store", items: ["Neo4j", "Typed node and edge modeling", "Cypher query layer"] },
+      { category: "Relational Store", items: ["PostgreSQL", "Semantic facts", "Provenance tracking"] },
+      { category: "Vector Store", items: ["ChromaDB", "Embedding-based candidate retrieval"] },
+      { category: "AI Layer", items: ["LLM-guided traversal", "Structured context assembly", "RAG over graph paths"] },
+    ],
+    lessons:
+      "The biggest lesson was that memory architecture is a retrieval design problem, not a storage problem. Storing events correctly is straightforward. The hard part is building a retrieval system that can follow relationships, respect constraints, and assemble context that is actually useful to the model at inference time. Getting that right required separating memory into typed layers before worrying about any other feature.",
+    outcomes: [
+      "Built a retrieval system that can reason over temporal sequences and causal chains, not just return semantically similar records.",
+      "Made behavioral constraints enforceable at the architecture level rather than re-stated in every prompt.",
+      "Demonstrated that episodic and semantic memory serve different retrieval needs and should live in structurally different stores.",
+    ],
+    proof: "An agent becomes more useful the more it can connect what it knows now to what it learned before. That connection requires structure, not just storage.",
+    closingClaim: "Persistent agency is a retrieval problem. Solve the graph, and the memory follows.",
+  },
+  {
     slug: "repolens",
     title: "RepoLens",
     tagline: "A repository intelligence workspace for navigating codebases with graph-backed analysis.",
@@ -473,12 +576,6 @@ export const projects: Project[] = [
 ];
 
 export const secondaryProjects: SecondaryProject[] = [
-  {
-    title: "Persona",
-    description: "A conversational AI persona that turns documents, records, and writing into structured memory, layered retrieval, and a more coherent long-term voice model.",
-    tags: ["FastAPI", "RAG", "Knowledge Graph", "ChromaDB", "Neo4j"],
-    accent: "#a78bfa",
-  },
   {
     title: "Movie Recommender",
     description: "A recommendation engine that models films as rich vector representations, then uses nearest-neighbor search to find better matches across text, metadata, and filmography context.",
