@@ -8,9 +8,9 @@ import { getProjectStatusColor, projects } from "@/lib/projects";
 import ProjectCaseStudyContent from "@/components/ProjectCaseStudyContent";
 
 const accentColors: Record<string, string> = {
+  persona: "#a78bfa",
   apthunt: "#e8960c",
   repolens: "#a78bfa",
-  concierge: "#e8960c",
   pantrychef: "#4ade80",
 };
 

@@ -195,17 +195,17 @@ function Marquee() {
 
 // ── Hover-reveal project row ─────────────────────────────────────────────────
 const accentMap: Record<string, string> = {
+  persona: "var(--project-violet)",
   apthunt: "var(--project-gold)",
   repolens: "var(--project-violet)",
-  concierge: "var(--project-gold)",
   pantrychef: "var(--project-green)",
 };
 
 // Gradient mockups per project (appears on hover)
 const thumbGradients: Record<string, string> = {
+  persona: "linear-gradient(135deg, color-mix(in srgb, var(--project-violet) 13%, transparent) 0%, color-mix(in srgb, var(--project-violet) 3%, transparent) 40%, transparent 70%)",
   apthunt: "linear-gradient(135deg, color-mix(in srgb, var(--project-gold) 13%, transparent) 0%, color-mix(in srgb, var(--project-gold) 3%, transparent) 40%, transparent 70%)",
   repolens: "linear-gradient(135deg, color-mix(in srgb, var(--project-violet) 13%, transparent) 0%, color-mix(in srgb, var(--project-violet) 3%, transparent) 40%, transparent 70%)",
-  concierge: "linear-gradient(135deg, color-mix(in srgb, var(--project-gold) 13%, transparent) 0%, color-mix(in srgb, var(--project-gold) 3%, transparent) 40%, transparent 70%)",
   pantrychef: "linear-gradient(135deg, color-mix(in srgb, var(--project-green) 13%, transparent) 0%, color-mix(in srgb, var(--project-green) 3%, transparent) 40%, transparent 70%)",
 };
 
@@ -321,9 +321,9 @@ function ProjectRow({ project, index, onSelect, mobile }: { project: typeof proj
 
 // ── Case study overlay (SPA) ─────────────────────────────────────────────────
 const accentColors: Record<string, string> = {
+  persona: "var(--project-violet)",
   apthunt: "var(--project-gold)",
   repolens: "var(--project-violet)",
-  concierge: "var(--project-gold)",
   pantrychef: "var(--project-green)",
 };
 
