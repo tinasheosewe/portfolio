@@ -197,7 +197,7 @@ function Marquee() {
 const accentMap: Record<string, string> = {
   persona: "var(--project-violet)",
   apthunt: "var(--project-gold)",
-  repolens: "var(--project-violet)",
+  repolens: "var(--project-indigo)",
   pantrychef: "var(--project-green)",
 };
 
@@ -205,7 +205,7 @@ const accentMap: Record<string, string> = {
 const thumbGradients: Record<string, string> = {
   persona: "linear-gradient(135deg, color-mix(in srgb, var(--project-violet) 13%, transparent) 0%, color-mix(in srgb, var(--project-violet) 3%, transparent) 40%, transparent 70%)",
   apthunt: "linear-gradient(135deg, color-mix(in srgb, var(--project-gold) 13%, transparent) 0%, color-mix(in srgb, var(--project-gold) 3%, transparent) 40%, transparent 70%)",
-  repolens: "linear-gradient(135deg, color-mix(in srgb, var(--project-violet) 13%, transparent) 0%, color-mix(in srgb, var(--project-violet) 3%, transparent) 40%, transparent 70%)",
+  repolens: "linear-gradient(135deg, color-mix(in srgb, var(--project-indigo) 13%, transparent) 0%, color-mix(in srgb, var(--project-indigo) 3%, transparent) 40%, transparent 70%)",
   pantrychef: "linear-gradient(135deg, color-mix(in srgb, var(--project-green) 13%, transparent) 0%, color-mix(in srgb, var(--project-green) 3%, transparent) 40%, transparent 70%)",
 };
 
