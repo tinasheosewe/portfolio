@@ -386,10 +386,10 @@ export const projects: Project[] = [
     statusLabel: "iOS App — TestFlight Coming Soon",
     tags: ["Swift", "SwiftUI", "GPT-4o", "Vision OCR", "SFSpeechRecognizer", "iOS 17", "Supabase"],
     stats: [
-      { label: "Platform", value: "iOS 17+" },
-      { label: "AI model", value: "GPT-4o" },
-      { label: "Input methods", value: "4" },
-      { label: "Architecture", value: "MVVM" },
+      { label: "Ingredient capture", value: "Type + scan + receipt + photo" },
+      { label: "AI help", value: "Ideas + substitutions + imports" },
+      { label: "Cook mode", value: "Voice readout + timers + commands" },
+      { label: "Planning", value: "Meal plan + shopping + use-up" },
     ],
     heroGradient: "from-emerald-500/20 via-transparent to-transparent",
     overview:
