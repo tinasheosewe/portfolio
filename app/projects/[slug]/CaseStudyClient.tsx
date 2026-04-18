@@ -41,11 +41,12 @@ export default function CaseStudyClient({ project }: { project: Project }) {
   const accent = accentColors[project.slug] ?? "var(--accent)";
   const mobile = useIsMobile();
   const remainingProjects = projects.filter((entry) => entry.slug !== project.slug);
+  const heroPadding = mobile ? "92px 20px 48px" : "112px 40px 72px";
 
   return (
     <main>
       {/* ── Full-bleed hero ── */}
-      <section style={{ position: "relative", minHeight: mobile ? "60vh" : "70vh", display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: mobile ? "0 20px 48px" : "0 40px 72px", overflow: "hidden" }}>
+      <section style={{ position: "relative", minHeight: mobile ? "60vh" : "70vh", display: "flex", padding: heroPadding, boxSizing: "border-box", overflow: "hidden" }}>
         {/* Glow */}
         <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 55% 0%, ${accent}18 0%, transparent 60%)`, pointerEvents: "none" }} />
         {/* Huge bg number */}
@@ -55,7 +56,7 @@ export default function CaseStudyClient({ project }: { project: Project }) {
           </div>
         )}
 
-        <div style={{ position: "relative", maxWidth: 1200, width: "100%" }}>
+        <div style={{ position: "relative", maxWidth: 1200, width: "100%", flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
           <FadeUp>
             <Link href="/#projects" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.75rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-muted)", textDecoration: "none", marginBottom: 40, transition: "color .2s" }}
               onMouseEnter={e => (e.currentTarget.style.color = "var(--text-primary)")}
@@ -64,44 +65,46 @@ export default function CaseStudyClient({ project }: { project: Project }) {
             </Link>
           </FadeUp>
 
-          <FadeUp delay={0.1} style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 24 }}>
-            {project.tags.map(tag => (
-              <span key={tag} style={{ fontSize: "0.65rem", letterSpacing: "0.07em", textTransform: "uppercase", padding: "3px 10px", borderRadius: 100, background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-muted)" }}>{tag}</span>
-            ))}
-          </FadeUp>
+          <div>
+            <FadeUp delay={0.1} style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 24 }}>
+              {project.tags.map(tag => (
+                <span key={tag} style={{ fontSize: "0.65rem", letterSpacing: "0.07em", textTransform: "uppercase", padding: "3px 10px", borderRadius: 100, background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-muted)" }}>{tag}</span>
+              ))}
+            </FadeUp>
 
-          <FadeUp delay={0.18}>
-            <h1 style={{ fontSize: "clamp(48px, 9vw, 110px)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 0.95, margin: "0 0 20px" }}>
-              {project.title}<span style={{ color: accent }}>.</span>
-            </h1>
-          </FadeUp>
+            <FadeUp delay={0.18}>
+              <h1 style={{ fontSize: "clamp(48px, 9vw, 110px)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 0.95, margin: "0 0 20px" }}>
+                {project.title}<span style={{ color: accent }}>.</span>
+              </h1>
+            </FadeUp>
 
-          <FadeUp delay={0.26} style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 24 }}>
-            <p style={{ fontSize: "clamp(0.95rem, 1.5vw, 1.2rem)", color: "var(--text-secondary)", maxWidth: 560, lineHeight: 1.75, margin: 0 }}>
-              {project.description}
-            </p>
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              {project.liveUrl && (
-                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
-                  style={{ padding: "12px 24px", borderRadius: 100, background: accent, color: "#080808", fontWeight: 700, fontSize: "0.82rem", letterSpacing: "0.04em", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
-                  Live Demo <ExternalLink size={13} />
-                </a>
-              )}
-            </div>
-          </FadeUp>
-
-          {project.availabilityNote && (
-            <FadeUp delay={0.32} style={{ marginTop: 20, maxWidth: 720 }}>
-              <div style={{ padding: mobile ? "14px 16px" : "16px 18px", borderRadius: 16, background: "var(--bg-card)", border: `1px solid color-mix(in srgb, ${accent} 32%, var(--border))` }}>
-                <p style={{ fontSize: "0.66rem", letterSpacing: "0.08em", textTransform: "uppercase", color: getProjectStatusColor(project.status), margin: "0 0 8px" }}>
-                  {project.statusLabel}
-                </p>
-                <p style={{ fontSize: "0.86rem", lineHeight: 1.75, color: "var(--text-secondary)", margin: 0 }}>
-                  {project.availabilityNote}
-                </p>
+            <FadeUp delay={0.26} style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 24 }}>
+              <p style={{ fontSize: "clamp(0.95rem, 1.5vw, 1.2rem)", color: "var(--text-secondary)", maxWidth: 560, lineHeight: 1.75, margin: 0 }}>
+                {project.description}
+              </p>
+              <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                {project.liveUrl && (
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
+                    style={{ padding: "12px 24px", borderRadius: 100, background: accent, color: "#080808", fontWeight: 700, fontSize: "0.82rem", letterSpacing: "0.04em", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 6 }}>
+                    Live Demo <ExternalLink size={13} />
+                  </a>
+                )}
               </div>
             </FadeUp>
-          )}
+
+            {project.availabilityNote && (
+              <FadeUp delay={0.32} style={{ marginTop: 20, maxWidth: 720 }}>
+                <div style={{ padding: mobile ? "14px 16px" : "16px 18px", borderRadius: 16, background: "var(--bg-card)", border: `1px solid color-mix(in srgb, ${accent} 32%, var(--border))` }}>
+                  <p style={{ fontSize: "0.66rem", letterSpacing: "0.08em", textTransform: "uppercase", color: getProjectStatusColor(project.status), margin: "0 0 8px" }}>
+                    {project.statusLabel}
+                  </p>
+                  <p style={{ fontSize: "0.86rem", lineHeight: 1.75, color: "var(--text-secondary)", margin: 0 }}>
+                    {project.availabilityNote}
+                  </p>
+                </div>
+              </FadeUp>
+            )}
+          </div>
         </div>
       </section>
 
